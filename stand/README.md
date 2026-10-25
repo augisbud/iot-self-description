@@ -115,13 +115,71 @@ On the Pi:
 ```sh
 git clone <repository URL> ~/iot-self-description
 cd ~/iot-self-description/stand
+docker compose pull
 docker compose up -d
 docker compose ps
 ```
 
-All four services must show the state `running`. The first start of openHAB takes some minutes.
+All four services must show the state `Up`. The first start of openHAB takes some minutes.
 
 The web interfaces are at `http://kursinis-pi.local:<port>`. Do not complete the onboarding of a platform and do not connect a device before we fix the protocol. The onboarding is part of the measurement.
+
+### Check the stand
+
+We did these checks on 2026-10-25.
+
+1. Run `docker compose ps`. All four services showed `Up`. Node-RED and openHAB also showed `(healthy)`.
+2. Open each web interface in a browser. Do not click on the pages.
+
+   | Platform | URL | Start state |
+   |---|---|---|
+   | Home Assistant | `http://kursinis-pi.local:8123` | onboarding page |
+   | openHAB | `http://kursinis-pi.local:8080` | page to create the administrator |
+   | Node-RED | `http://kursinis-pi.local:1880` | editor with an empty flow |
+
+   Node-RED has no onboarding. Its start state is the editor with an empty flow.
+
+3. Check the MQTT path inside Docker. In terminal 1 on the Pi, start a subscriber:
+
+   ```sh
+   docker compose exec mosquitto mosquitto_sub -h localhost -t test/# -v
+   ```
+
+   In terminal 2 on the Pi, send a message:
+
+   ```sh
+   docker compose exec mosquitto mosquitto_pub -h localhost -t test/ping -m hello
+   ```
+
+4. Check the MQTT path through the local network. The ESP32 devices use this path. On a different computer with Docker, send a message to the IP address of the Pi:
+
+   ```sh
+   docker run --rm eclipse-mosquitto:2.1.2-alpine mosquitto_pub -h <Pi IP address> -t test/ping -m from-mac
+   ```
+
+The subscriber in terminal 1 showed the two messages:
+
+```text
+test/ping hello
+test/ping from-mac
+```
+
+### Reset the stand
+
+Each measurement starts from a reset stand. The reset deletes the data of all platforms and of the broker. On the Pi:
+
+```sh
+cd ~/iot-self-description/stand
+docker compose down
+sudo rm -rf homeassistant/config openhab mosquitto/data
+find nodered/data -mindepth 1 ! -name .gitkeep -exec sudo rm -rf {} +
+docker compose up -d
+```
+
+After the reset, all three platforms showed their start state again (2026-10-25).
+
+- **The reset deletes the broker data.** Mosquitto keeps retained messages in `mosquitto/data/`. A retained HA Discovery message from an earlier run can add a device to Home Assistant with no user action.
+- **The reset does not delete the Zigbee2MQTT data.** The folder `zigbee2mqtt/data/` contains the Zigbee network key and the paired devices. Do not use `git clean -X` for the reset, because it also deletes this folder and the file `.env`.
 
 ### Start Zigbee2MQTT
 
