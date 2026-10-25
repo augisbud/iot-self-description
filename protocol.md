@@ -6,23 +6,33 @@ v0, 2026-10-25. Becomes v1 with the tag `protocol-v1` after the pilot (section 1
 
 | ID | Question | Hypothesis |
 |---|---|---|
-| RQ1 | Configuration complexity of each approach on each platform | **H1:** B and C on HA and openHAB have `ParamCrossContext` = 0, as Z has. A needs at least one cross-context parameter for each function. On Node-RED, B has no advantage over A, and C has an advantage. |
+| RQ1 | Configuration complexity of each approach on each platform | **H1:** B and C on HA and openHAB have `ParamCrossContext` = 0 and only internal or freeChoice parameters, as Z has. For each function, A needs at least one parameter that the firmware defines. On Node-RED, B has no advantage over A, and C has an advantage. |
 | RQ2 | Part of the work that we can use again on a second and third platform | **H2:** Portability depends on whether the target platform uses the description format, not on the format. B: high DP from HA to openHAB, low DP to Node-RED. C: high DP to all platforms. |
 | RQ3 | Part of the device description that stays after integration, and part of public TDs that translates to HA MQTT Discovery with no loss | **H3:** Simple-type properties translate with no loss. Actions with input, events, and `object` / `array` properties lose information or do not translate. |
 | RQ4 | Developer cost, and the number of devices after which C costs less than A | No hypothesis. We calculate it. |
 
-**Control:** on HA, Z, B and C all use HA MQTT Discovery, so their P2 results must be equal. If they are not equal, the procedure has an error. We correct it and record the change in section 14.
+**Control:** on HA, Z, B and C all use HA MQTT Discovery, so their P2 results must be equal. If they are not equal, the procedure has an error. We correct it and record the change in section 15.
 
 ## 2. Approaches, devices, functions
 
 | Approach | Path |
 |---|---|
-| Z | CC2531 → Zigbee2MQTT → MQTT |
+| Z | CC2531 -> Zigbee2MQTT -> MQTT. Node-RED uses `node-red-contrib-zigbee2mqtt`. |
 | A | ESP32 publishes MQTT. Manual configuration on each platform. |
 | B | A + HA MQTT Discovery messages from the ESP32 |
 | C | ESP32 registers a TD in the gateway. The gateway publishes HA MQTT Discovery. Node-RED uses the Thingweb nodes. |
 
-A, B and C use the same topics and payloads. Only the description layer changes.
+If a Node-RED package does not work, the failure is a result. Then Z uses the core MQTT nodes, and C uses a Node-RED flow generated from the TD. We mark these runs as fallback.
+
+A, B and C use the same topics and payloads. Only the description layer changes. The topics and payloads follow the Zigbee2MQTT convention:
+
+| Device | Topic | Direction | Payload |
+|---|---|---|---|
+| Sensor | `esp32/sensor` | ESP32 -> broker | `{"temperature": 20.5, "humidity": 57.1}` |
+| Relay | `esp32/relay` | ESP32 -> broker | `{"state": "ON"}` or `{"state": "OFF"}` |
+| Relay | `esp32/relay/set` | broker -> ESP32 | `{"state": "ON"}` or `{"state": "OFF"}` |
+
+The sensor publishes every 10 s. The relay publishes its state when it connects and after each change. State messages do not use the retain flag. B and C publish HA MQTT Discovery in the same format as Zigbee2MQTT (`measurements/discovery-Z.txt`).
 
 | Pair | Z | ESP32 | Functions |
 |---|---|---|---|
@@ -43,7 +53,7 @@ See `stand/README.md`. Versions are pinned in `stand/docker-compose.yml` and do 
 
 ## 4. Parts of a measurement
 
-Each approach on each platform starts from a reset stand (`stand/README.md`, "Reset the stand").
+Each session starts from a reset stand (`stand/README.md`, "Reset the stand").
 
 | Part | Content | Use |
 |---|---|---|
@@ -51,11 +61,19 @@ Each approach on each platform starts from a reset stand (`stand/README.md`, "Re
 | P1 | Approach setup: MQTT integration, binding, node package, Zigbee2MQTT, gateway | One-time cost (RQ4) |
 | P2 | Integration of one device | Main measurement (RQ1, RQ2) |
 
-Order: P0, P1, P2 sensor, P2 relay.
+A session has P0, then P1, then P2. A Z or C session has P2 for the sensor, then P2 for the relay. An A or B session has P2 for one device (section 12). We record P0 in the first session on each platform, and P1 in the first session of each approach on each platform. Later sessions repeat P0 and P1 with no records.
+
+Node-RED has no onboarding, so it has no P0.
+
+The Zigbee2MQTT setup and the gateway setup do not depend on the platform. We do them one time and count them one time.
+
+Node-RED configuration nodes (MQTT broker, Zigbee2MQTT server) are part of P1, also when we create them from the dialog of a P2 node.
+
+In P1, we record the version of each add-on, binding and node package that we install.
 
 ## 5. Start and end of P2
 
-Start: P0 and P1 are complete. The Zigbee device is in the CC2531 network and shows in Zigbee2MQTT. The ESP32 runs the firmware for the approach and publishes to the broker. Pairing and Wi-Fi setup are not part of the integration.
+Start: P0 and P1 are complete. The Zigbee device is in the CC2531 network and shows in Zigbee2MQTT. The ESP32 runs the firmware for the approach and publishes to the broker. Pairing and Wi-Fi setup are not part of the integration. We record the Zigbee pairing in `pair-Z`.
 
 End: the user checked each function.
 
@@ -88,12 +106,14 @@ Rules:
 3. One submitted dialog is one action. Each field in it is a parameter.
 4. Reading documentation is not an action.
 5. Things the system does automatically are not actions.
+6. A function check is not an action. Examples: read a value, send a command from the dashboard or Main UI, click an inject node.
+7. P2 has only the actions that the device under test needs. For example, we do not accept an inbox entry for the Zigbee2MQTT bridge.
 
 `NumActions` = number of actions.
 
 ## 7. Context switches
 
-A context switch is two consecutive actions on different containers [20b, III.A]. Distance = tree edges from the left container up to the nearest common ancestor [20b, IV.C]. The distance is asymmetric. [20] uses the shortest path instead. `ContextSwitchSum` = sum of distances.
+A context switch is two consecutive actions on different containers [20b, III.A]. Distance = tree edges from the left container up to the nearest common ancestor. The distance is asymmetric. This is the definition in the complexity analyzer of [20b, IV.C.1]. [20b, III.A] and [20] use the shortest path between the two containers. `ContextSwitchSum` = sum of distances.
 
 ```text
 (root)
@@ -112,7 +132,7 @@ A context switch is two consecutive actions on different containers [20b, III.A]
         └── firmware: relay
 ```
 
-HA → openHAB = 1. HA → sensor firmware = 4. Sensor firmware → HA = 3.
+HA -> openHAB = 1. HA -> sensor firmware = 4. Sensor firmware -> HA = 3.
 
 ## 8. Parameters
 
@@ -146,23 +166,23 @@ Memory complexity [20] is not measured. The procedures are short, and `ParamCros
 
 ## 9. Other metrics
 
-- **Configuration elements:** platform objects created or changed (HA entity or YAML block, openHAB thing, channel or item, Node-RED node).
+- **Configuration elements:** platform objects that an action creates or changes (HA entity or YAML block, openHAB thing, channel or item, Node-RED node). Objects that the platform creates with no action are not elements. We name them in the `note` column of `functions.csv`.
 - **Lines of code** for each layer: 1 firmware, 2 message schema, 3 device description, 4 platform configuration, 5 adapter code (gateway, translator). No blank lines, no comment lines. We keep the diffs.
 - **Clicks** from the screen recording [22, C4.1]. Secondary.
 - **Time** from the first action to the end [22, C4.2]. Secondary, because of the learning effect.
-- **DP** = 1 − C_port / C_new [24]. C_port: work to make a working device work on a new platform. C_new: approach A on the new platform. Calculated for `NumActions`, `ParamUseCount` and lines of code. The firmware is not included. The three cost measures are our choice.
+- **DP** = 1 - C_port / C_new [24]. C_port: work to make a working device work on a new platform. C_new: approach A on the new platform. Both use P2 only. P1 is a one-time cost (RQ4). Calculated for `NumActions`, `ParamUseCount` and lines of code. The firmware is not included. The three cost measures are our choice.
 
 ## 10. Decision rules
 
 | Item | True when |
 |---|---|
 | H1.1 | All B and C runs on HA and openHAB: `ParamCrossContext` = 0, and all sources are internal or freeChoice. |
-| H1.2 | All A runs: cross-context parameters ≥ number of functions. |
-| H1.3 | Node-RED: B ≥ A in `NumActions` and `ParamCrossContext`. C < A in both. |
-| H2 | B: DP ≥ 0.8 HA → openHAB, DP ≤ 0.2 to Node-RED. C: DP ≥ 0.8 to each platform. Each cost measure separately. |
-| H3 | Corpus: ≥ 90 % of simple-type properties with no loss. < 50 % of actions with input, events and `object` / `array` properties with no loss. |
+| H1.2 | All A runs: each function has at least one parameter that the firmware container produced. |
+| H1.3 | Node-RED: B >= A in `NumActions` and `ParamCrossContext`. C < A in both. |
+| H2 | B: DP >= 0.8 HA -> openHAB, DP <= 0.2 to Node-RED. C: DP >= 0.8 to each platform. Each cost measure separately. |
+| H3 | Corpus, description level (section 13): >= 90 % of simple-type properties with no loss. < 50 % of actions with input, events and `object` / `array` properties with no loss. |
 | K1 | C: all functions of both ESP32 devices "works" on all platforms. |
-| K2 | C on HA and openHAB: `ParamCrossContext` = 0, only freeChoice parameters, as Z. |
+| K2 | C on HA and openHAB: `ParamCrossContext` = 0, and all sources are internal or freeChoice, as in Z. |
 | K3 | Moving a C integration to another platform changes neither the firmware nor the TD. |
 | K4 | H3, first part (gold tier). |
 
@@ -170,23 +190,46 @@ A false hypothesis or criterion is a result. We report its cause.
 
 ## 11. Pilot
 
-1. Commit `predictions.md`.
-2. Pilot run: `Z-ha-sensor`, with P0 and P1 on HA.
-3. One revision of this protocol is allowed after the pilot. Changes go in section 14.
-4. Tag `protocol-v1`. The pilot data stays in the results, marked as pilot.
+1. Commit `predictions.md` with the LLM answer for all runs and our batch 1.
+2. Pilot run: `Z-ha-sensor`, with `P1-Z-z2m`, `P0-ha` and `P1-Z-ha`.
+3. One revision of this protocol is allowed after the pilot. Changes go in section 15.
+4. Tag `protocol-v1`. The session continues with `Z-ha-relay`. The pilot data stays in the results, marked as pilot.
+
+The LLM query is sent one time, before the pilot, for all runs. Our own predictions are written in three batches:
+
+1. Z: P2, P1 and DP rows, before `P1-Z-z2m`
+2. A and B: P2, P1 and DP rows, before the first A or B run
+3. C: P2, P1 and DP rows, the TD corpus and the developer cost, before the first C run
+
+Each batch is committed before its first run. Later batches can use what we learned in earlier runs. The thesis states this.
 
 ## 12. Order and second rater
 
 Zigbee is available on one evening only, and C needs the gateway. Order: Z, then A and B, then C.
 
-- A and B: A first for the sensor, B first for the relay.
 - Platforms: HA, openHAB, Node-RED for Z and B. Node-RED, openHAB, HA for A and C.
+- A and B: A first for the sensor, B first for the relay. Each A or B session has one device. Session order:
+  1. `A-nodered-sensor`, `A-openhab-sensor`, `A-ha-sensor`
+  2. `B-ha-sensor`, `B-openhab-sensor`, `B-nodered-sensor`
+  3. `B-ha-relay`, `B-openhab-relay`, `B-nodered-relay`
+  4. `A-nodered-relay`, `A-openhab-relay`, `A-ha-relay`
 
 A second rater counts actions, context switches and parameter sources again from the screen recordings, with this protocol only. We report the agreement for each metric.
 
-## 13. Records
+## 13. TD corpus
 
-For each run, in `measurements/<run>/`:
+Source: [w3c/wot-testing](https://github.com/w3c/wot-testing), commit `ceeed446f1775658d486db149b1129286a50c97a` (2026-10-25).
+
+- **Include:** Thing Descriptions with at least one property, action or event. We do not include Thing Models.
+- **Exclude:** TDs that `sdf-wot-converter` generated, duplicates (same title and same affordance names), and TDs that the Eclipse Thingweb validator rejects. We report the number for each cause.
+- **Simple types:** `boolean`, `number`, `integer`, and `string` with `enum`. We report other properties (`string` with no `enum`, no type) separately.
+- **Mapping table:** committed before the first corpus run. The translator uses only this table.
+- **Levels:** description and protocol. Description: HA MQTT Discovery can express the type, unit, limits, values and direction. Protocol: the TD has an MQTT form for the element. H3 uses the description level.
+- **Check:** we classify a random sample of 30 TDs by hand and report the agreement with the translator. The seed of the sample is in the repository.
+
+## 14. Records
+
+For each run, in `measurements/<run>/`. P0 and P1 use `P0-<platform>` and `P1-<approach>-<platform>`. The one-time Zigbee2MQTT setup uses `P1-Z-z2m`, and the Zigbee pairing uses `pair-Z`.
 
 | File | Columns |
 |---|---|
@@ -194,15 +237,17 @@ For each run, in `measurements/<run>/`:
 | `parameters.csv` | `step,name,value,source,produced_in,adapted` |
 | `functions.csv` | `function,status,note` |
 
-The logs are written during the run, checked against the OBS screen recording, and committed after the run. Recordings stay outside the repository. A script calculates the metrics from the logs and the tree.
+The logs are written during the run, checked against the screen recording, and committed after the run. The recording shows the mouse clicks. Recordings stay outside the repository. A script calculates the metrics from the logs and the tree.
 
-A follows the official documentation. We record the URL and date of each page:
+We save the retained `homeassistant/#` messages one time for each of Z, B and C, in `measurements/discovery-<approach>.txt`.
+
+A follows the official documentation. If a page gives more than one method, A uses the first method on the page. We record the URL and date of each page, and the method:
 
 - HA: [MQTT Sensor](https://www.home-assistant.io/integrations/sensor.mqtt/), [MQTT Switch](https://www.home-assistant.io/integrations/switch.mqtt/)
 - openHAB: [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/), [MQTT Things and Channels](https://www.openhab.org/addons/bindings/mqtt.generic/)
 - Node-RED: [MQTT](https://cookbook.nodered.org/mqtt/)
 
-## 14. Changes
+## 15. Changes
 
 | Date | Version | Change | Cause |
 |---|---|---|---|
@@ -210,7 +255,7 @@ A follows the official documentation. We record the URL and date of each page:
 
 ## References
 
-- [20] A. B. Brown, A. Keller, J. L. Hellerstein. A model of configuration complexity and its application to a change management system. IM 2005, pp. 631–644. DOI 10.1109/INM.2005.1440836
-- [20b] A. Keller, A. B. Brown, J. L. Hellerstein. A configuration complexity model and its application to a change management system. IEEE TNSM 4(1), 2007, pp. 13–27. DOI 10.1109/TNSM.2007.030102
-- [22] B. Setz et al. A Comparison of Open-Source Home Automation Systems. IEEE Access 9, 2021, pp. 167332–167352. DOI 10.1109/ACCESS.2021.3136025
+- [20] A. B. Brown, A. Keller, J. L. Hellerstein. A model of configuration complexity and its application to a change management system. IM 2005, pp. 631-644. DOI 10.1109/INM.2005.1440836
+- [20b] A. Keller, A. B. Brown, J. L. Hellerstein. A configuration complexity model and its application to a change management system. IEEE TNSM 4(1), 2007, pp. 13-27. DOI 10.1109/TNSM.2007.030102
+- [22] B. Setz et al. A Comparison of Open-Source Home Automation Systems. IEEE Access 9, 2021, pp. 167332-167352. DOI 10.1109/ACCESS.2021.3136025
 - [24] J. D. Mooney. Bringing Portability to the Software Process. West Virginia University, TR 97-1, 1997.
