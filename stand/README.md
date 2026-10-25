@@ -1,7 +1,5 @@
 # Stand: Raspberry Pi setup
 
-This file records how we set up the Raspberry Pi for all measurements. It gives the versions, the commands and the source documentation, so that another person can build the same stand.
-
 ## Hardware
 
 | Component | Value |
@@ -104,9 +102,9 @@ Source documentation:
 
 ### Differences from the source documentation
 
-- **One bridge network.** The containers use the default Compose network, not `network_mode: host`. Each platform reaches the broker at the host name `mosquitto`, port 1883. The ESP32 devices reach the broker at the IP address of the Pi, port 1883. Home Assistant does not see mDNS or SSDP devices on the local network. The stand does not need them.
-- **Anonymous broker.** Mosquitto accepts clients without a user name and password (`mosquitto/config/mosquitto.conf`). Thus the broker adds no credential parameters to the measurements.
-- **Zigbee2MQTT is off by default.** It is in the profile `zigbee`, and it starts only on the Zigbee evening. Its web interface uses port 8099, because openHAB uses port 8080.
+- The containers use the default Compose network, not `network_mode: host`. Each platform reaches the broker at the host name `mosquitto`, port 1883. The ESP32 devices reach the broker at the IP address of the Pi, port 1883. Home Assistant does not see mDNS or SSDP devices on the local network. The stand does not need them.
+- Mosquitto accepts clients without a user name and password (`mosquitto/config/mosquitto.conf`). Thus the broker adds no credential parameters to the measurements.
+- Zigbee2MQTT is in the profile `zigbee`, so it is off by default. It starts only on the Zigbee evening. Its web interface uses port 8099, because openHAB uses port 8080.
 
 ### Start the stand
 
@@ -178,8 +176,14 @@ docker compose up -d
 
 After the reset, all three platforms showed their start state again (2026-10-25).
 
-- **The reset deletes the broker data.** Mosquitto keeps retained messages in `mosquitto/data/`. A retained HA Discovery message from an earlier run can add a device to Home Assistant with no user action.
-- **The reset does not delete the Zigbee2MQTT data.** The folder `zigbee2mqtt/data/` contains the Zigbee network key and the paired devices. Do not use `git clean -X` for the reset, because it also deletes this folder and the file `.env`.
+When Zigbee2MQTT runs, use `docker compose --profile zigbee down` and `docker compose --profile zigbee up -d` in the reset. Zigbee2MQTT must start again after the reset, because at start it sends its HA MQTT Discovery messages to the empty broker. Before the next run, make sure that the broker has these messages:
+
+```sh
+docker compose exec mosquitto mosquitto_sub -h localhost -t 'homeassistant/#' -v -W 5
+```
+
+- The reset deletes the retained messages in `mosquitto/data/`. A retained HA Discovery message from an earlier run can add a device to Home Assistant with no user action.
+- The reset does not delete `zigbee2mqtt/data/`. This folder contains the Zigbee network key and the paired devices. Do not use `git clean -X` for the reset, because it also deletes this folder and the file `.env`.
 
 ### Start Zigbee2MQTT
 
