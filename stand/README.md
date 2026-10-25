@@ -84,4 +84,52 @@ docker compose version
 
 ## Containers
 
-The file `docker-compose.yml` will set the version of each container image. We will add it in a later step.
+The file `docker-compose.yml` starts the platforms. Each image has an exact version. All images have arm64 builds.
+
+| Service | Image | Port on the Pi |
+|---|---|---|
+| Mosquitto (MQTT broker) | `eclipse-mosquitto:2.1.2-alpine` | 1883 |
+| Home Assistant Container | `ghcr.io/home-assistant/home-assistant:2026.10.2` | 8123 |
+| openHAB | `openhab/openhab:5.2.3` | 8080, 8443 |
+| Node-RED | `nodered/node-red:5.0.8` | 1880 |
+| Zigbee2MQTT (profile `zigbee`) | `koenkk/zigbee2mqtt:2.14.2` | 8099 |
+
+Source documentation:
+
+- [Home Assistant Container installation](https://www.home-assistant.io/installation/linux) (section "Docker Compose")
+- [openHAB in Docker](https://www.openhab.org/docs/installation/docker.html)
+- [Node-RED in Docker](https://nodered.org/docs/getting-started/docker)
+- [Mosquitto Docker image](https://hub.docker.com/_/eclipse-mosquitto)
+- [Zigbee2MQTT in Docker](https://www.zigbee2mqtt.io/guide/installation/02_docker.html)
+
+### Differences from the source documentation
+
+- **One bridge network.** The containers use the default Compose network, not `network_mode: host`. Each platform reaches the broker at the host name `mosquitto`, port 1883. The ESP32 devices reach the broker at the IP address of the Pi, port 1883. Home Assistant does not see mDNS or SSDP devices on the local network. The stand does not need them.
+- **Anonymous broker.** Mosquitto accepts clients without a user name and password (`mosquitto/config/mosquitto.conf`). Thus the broker adds no credential parameters to the measurements.
+- **Zigbee2MQTT is off by default.** It is in the profile `zigbee`, and it starts only on the Zigbee evening. Its web interface uses port 8099, because openHAB uses port 8080.
+
+### Start the stand
+
+On the Pi:
+
+```sh
+git clone <repository URL> ~/iot-self-description
+cd ~/iot-self-description/stand
+docker compose up -d
+docker compose ps
+```
+
+All four services must show the state `running`. The first start of openHAB takes some minutes.
+
+The web interfaces are at `http://kursinis-pi.local:<port>`. Do not complete the onboarding of a platform and do not connect a device before we fix the protocol. The onboarding is part of the measurement.
+
+### Start Zigbee2MQTT
+
+On the Zigbee evening only:
+
+1. Connect the CC2531 through a USB extension cable.
+2. Find the adapter path with `ls /dev/serial/by-id/`.
+3. Write the path to the file `stand/.env`, for example `ZIGBEE_ADAPTER=/dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X00124B0018E2B7B1-if00`.
+4. Start the service with `docker compose --profile zigbee up -d`.
+
+The folder `zigbee2mqtt/data/` contains the Zigbee network key. Git ignores this folder.

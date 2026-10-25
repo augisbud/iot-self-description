@@ -1,0 +1,69 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1.2-alpine
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/data:/mosquitto/data
+    environment:
+      TZ: Europe/Vilnius
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.10.2
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./homeassistant/config:/config
+    environment:
+      TZ: Europe/Vilnius
+    depends_on:
+      - mosquitto
+
+  openhab:
+    image: openhab/openhab:5.2.3
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - ./openhab/userdata:/openhab/userdata
+      - ./openhab/addons:/openhab/addons
+    environment:
+      TZ: Europe/Vilnius
+      EXTRA_JAVA_OPTS: "-Duser.timezone=Europe/Vilnius"
+      USER_ID: "1000"
+      GROUP_ID: "1000"
+    depends_on:
+      - mosquitto
+
+  nodered:
+    image: nodered/node-red:5.0.8
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./nodered/data:/data
+    environment:
+      TZ: Europe/Vilnius
+    depends_on:
+      - mosquitto
+
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:2.14.2
+    profiles: ["zigbee"]
+    restart: unless-stopped
+    ports:
+      - "8099:8080"
+    volumes:
+      - ./zigbee2mqtt/data:/app/data
+      - /run/udev:/run/udev:ro
+    devices:
+      - ${ZIGBEE_ADAPTER:-/dev/ttyACM0}:/dev/ttyACM0
+    environment:
+      TZ: Europe/Vilnius
+    depends_on:
+      - mosquitto
