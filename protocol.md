@@ -67,7 +67,7 @@ Node-RED has no onboarding, so it has no P0.
 
 The Zigbee2MQTT setup and the gateway setup do not depend on the platform. We do them one time and count them one time.
 
-Node-RED configuration nodes (MQTT broker, Zigbee2MQTT server) are part of P1, also when we create them from the dialog of a P2 node.
+Node-RED configuration nodes (MQTT broker, Zigbee2MQTT server, dashboard base, page and group) are part of P1, also when we create them from the dialog of a P2 node.
 
 In P1, we record the version of each add-on, binding and node package that we install.
 
@@ -80,8 +80,8 @@ End: the user checked each function.
 | Platform | Read | Write |
 |---|---|---|
 | HA | entity shows the value on the default dashboard | dashboard command changes the device |
-| openHAB | item shows the value in Main UI | item command from Main UI changes the device |
-| Node-RED | debug node shows each value | inject node command changes the device |
+| openHAB | item shows the value on the Overview page | item command from the Overview page changes the device |
+| Node-RED | `@flowfuse/node-red-dashboard` widget shows each value | dashboard switch changes the device |
 
 We compare values with the serial monitor (ESP32) or the Zigbee2MQTT web interface (Zigbee). We check commands on the relay LED or the plug LED.
 
@@ -106,7 +106,7 @@ Rules:
 3. One submitted dialog is one action. Each field in it is a parameter.
 4. Reading documentation is not an action.
 5. Things the system does automatically are not actions.
-6. A function check is not an action. Examples: read a value, send a command from the dashboard or Main UI, click an inject node.
+6. A function check is not an action. Examples: read a value, send a command from the dashboard or the Overview page.
 7. P2 has only the actions that the device under test needs. For example, we do not accept an inbox entry for the Zigbee2MQTT bridge.
 
 `NumActions` = number of actions.
@@ -170,7 +170,7 @@ Memory complexity [20] is not measured. The procedures are short, and `ParamCros
 - **Lines of code** for each layer: 1 firmware, 2 message schema, 3 device description, 4 platform configuration, 5 adapter code (gateway, translator). No blank lines, no comment lines. We keep the diffs.
 - **Clicks** from the screen recording [22, C4.1]. Secondary.
 - **Time** from the first action to the end [22, C4.2]. Secondary, because of the learning effect.
-- **DP** = 1 - C_port / C_new [24]. C_port: work to make a working device work on a new platform. C_new: approach A on the new platform. Both use P2 only. P1 is a one-time cost (RQ4). Calculated for `NumActions`, `ParamUseCount` and lines of code. The firmware is not included. The three cost measures are our choice.
+- **DP** = 1 - C_port / C_new [24]. C_port: work to make a working device work on a new platform. C_new: approach A on the new platform. Both use P2 only, as the sum of both devices. P1 is a one-time cost (RQ4). Calculated for `NumActions`, `ParamUseCount` and lines of code. The firmware is not included. The three cost measures are our choice.
 
 ## 10. Decision rules
 
@@ -195,7 +195,7 @@ A false hypothesis or criterion is a result. We report its cause.
 3. One revision of this protocol is allowed after the pilot. Changes go in section 15.
 4. Tag `protocol-v1`. The session continues with `Z-ha-relay`. The pilot data stays in the results, marked as pilot.
 
-The LLM query is sent one time, before the pilot, for all runs. Our own predictions are written in three batches:
+The LLM query is sent before the pilot, for all runs. Our own predictions are written in three batches:
 
 1. Z: P2, P1 and DP rows, before `P1-Z-z2m`
 2. A and B: P2, P1 and DP rows, before the first A or B run
@@ -251,7 +251,10 @@ A follows the official documentation. If a page gives more than one method, A us
 
 | Date | Version | Change | Cause |
 |---|---|---|---|
-| | | | |
+| 2026-11-04 | v0 | openHAB end: Overview page, not any Main UI page. | Same user-page level as the HA dashboard. |
+| 2026-11-04 | v0 | Node-RED end: dashboard package, not debug and inject nodes. | Same user-page level on all platforms. |
+| 2026-11-04 | v0 | DP uses the sum of both devices. | The earlier text did not give the unit. |
+| 2026-11-04 | v0 | LLM query sent again with the new end conditions. | The first answer used the earlier end conditions. It stays in the git history. |
 
 ## References
 
