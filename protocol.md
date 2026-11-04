@@ -1,6 +1,6 @@
 # Measurement protocol
 
-v0, 2026-10-25. Becomes v1 with the tag `protocol-v1` after the pilot (section 11).
+v1, 2026-11-04. Tag: `protocol-v1`. Section 15 lists the changes after the pilot.
 
 ## 1. Hypotheses
 
@@ -79,7 +79,7 @@ End: the user checked each function.
 
 | Platform | Read | Write |
 |---|---|---|
-| HA | entity shows the value on the default dashboard | dashboard command changes the device |
+| HA | entity shows the value on the default dashboard, also on its Devices view | dashboard command changes the device |
 | openHAB | item shows the value on the Overview page | item command from the Overview page changes the device |
 | Node-RED | `@flowfuse/node-red-dashboard` widget shows each value | dashboard switch changes the device |
 
@@ -108,6 +108,8 @@ Rules:
 5. Things the system does automatically are not actions.
 6. A function check is not an action. Examples: read a value, send a command from the dashboard or the Overview page.
 7. P2 has only the actions that the device under test needs. For example, we do not accept an inbox entry for the Zigbee2MQTT bridge.
+8. A dialog that the user closes with no value (for example "Skip and finish") is not an action.
+9. An action that repairs an earlier error or has no effect is a correction. We log it with the prefix `correction:` and report the total with and without corrections.
 
 `NumActions` = number of actions.
 
@@ -229,7 +231,7 @@ Source: [w3c/wot-testing](https://github.com/w3c/wot-testing), commit `ceeed446f
 
 ## 14. Records
 
-For each run, in `measurements/<run>/`. P0 and P1 use `P0-<platform>` and `P1-<approach>-<platform>`. The one-time Zigbee2MQTT setup uses `P1-Z-z2m`, and the Zigbee pairing uses `pair-Z`.
+For each run, in `measurements/<run>/`. P0 and P1 use `P0-<platform>` and `P1-<approach>-<platform>`. The one-time Zigbee2MQTT setup uses `P1-Z-z2m`, and the Zigbee pairing uses `pair-Z`. The `pair-Z` log has the extra container `device`. We do not use `pair-Z` in the metrics.
 
 | File | Columns |
 |---|---|
@@ -255,6 +257,9 @@ A follows the official documentation. If a page gives more than one method, A us
 | 2026-11-04 | v0 | Node-RED end: dashboard package, not debug and inject nodes. | Same user-page level on all platforms. |
 | 2026-11-04 | v0 | DP uses the sum of both devices. | The earlier text did not give the unit. |
 | 2026-11-04 | v0 | LLM query sent again with the new end conditions. | The first answer used the earlier end conditions. It stays in the git history. |
+| 2026-11-04 | v1 | HA end includes the Devices view of the default dashboard. | Pilot: HA shows new devices there with no action. |
+| 2026-11-04 | v1 | Action rules 8 and 9. | Pilot: "Skip and finish" dialog, and the Zigbee2MQTT frontend correction. |
+| 2026-11-04 | v1 | `pair-Z` has the container `device` and is not in the metrics. | Pilot: the factory reset is on the device. |
 
 ## References
 
