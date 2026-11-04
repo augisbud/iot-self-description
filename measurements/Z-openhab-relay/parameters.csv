@@ -1,0 +1,4 @@
+step,name,value,source,produced_in,adapted
+1,inbox entry,0xecf64cfffef26803,internal,openHAB,0
+2,channel,switch,internal,openHAB,0
+2,channel (correction: not needed),button,internal,openHAB,0

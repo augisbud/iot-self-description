@@ -1,0 +1,8 @@
+step,time,container,action,elements
+1,22:12,Node-RED,create in node for temperature,in node
+2,22:13,Node-RED,create in node for humidity,in node
+3,22:13,Node-RED,create text node Temperature,text node
+4,22:13,Node-RED,create text node Humidity,text node
+5,22:13,Node-RED,wire temperature in node to text node,
+6,22:13,Node-RED,wire humidity in node to text node,
+7,22:14,Node-RED,Deploy,

@@ -1,0 +1,6 @@
+step,name,value,source,produced_in,adapted
+1,binding,MQTT Binding,internal,openHAB,0
+2,thing type,MQTT Broker,internal,openHAB,0
+2,broker host,mosquitto:1883,environmentFixed,,
+3,broker host,mosquitto,environmentFixed,,
+5,binding,Home Assistant Binding,internal,openHAB,0

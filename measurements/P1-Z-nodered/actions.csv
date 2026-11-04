@@ -1,0 +1,5 @@
+step,time,container,action,elements
+1,22:09,Node-RED,install node-red-contrib-zigbee2mqtt 3.1.0,
+2,22:10,Node-RED,install @flowfuse/node-red-dashboard 1.35.0,
+3,22:11,Node-RED,create zigbee2mqtt-server config node,zigbee2mqtt-server
+4,22:11,Node-RED,Deploy so that the device list shows,

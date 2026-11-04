@@ -1,0 +1,8 @@
+step,time,container,action,elements
+1,21:47,openHAB,install MQTT binding,
+2,21:48,openHAB,create MQTT broker thing,mqtt:broker
+3,21:49,openHAB,correction: change broker host from mosquitto:1883 to mosquitto,mqtt:broker
+4,21:50,openHAB,correction: scan MQTT binding (no effect; the Home Assistant add-on was not installed),
+5,21:53,openHAB,install Home Assistant binding,
+6,21:56,openHAB,correction: disable and enable broker thing and start discovery from the console (no effect),mqtt:broker
+7,21:59,OS (shell),docker compose restart openhab (Inbox entries appear only after this restart),

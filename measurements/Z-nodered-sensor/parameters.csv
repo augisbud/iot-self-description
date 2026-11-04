@@ -1,0 +1,9 @@
+step,name,value,source,produced_in,adapted
+1,server,mosquitto,internal,Node-RED,0
+1,device,0xa4c13891b62da747,internal,Node-RED,0
+1,payload output,temperature,internal,Node-RED,0
+2,server,mosquitto,internal,Node-RED,0
+2,device,0xa4c13891b62da747,internal,Node-RED,0
+2,payload output,humidity,internal,Node-RED,0
+3,label,Temperature,freeChoice,,
+4,label,Humidity,freeChoice,,

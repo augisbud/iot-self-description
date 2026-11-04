@@ -1,1 +1,6 @@
 step,name,value,source,produced_in,adapted
+1,name,Kursinis,freeChoice,,
+1,username,kursinis,freeChoice,,
+1,password,(not logged),freeChoice,,
+1,confirm password,(not logged),freeChoice,,
+2,location,(not logged),environmentFixed,,

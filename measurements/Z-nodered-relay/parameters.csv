@@ -1,0 +1,11 @@
+step,name,value,source,produced_in,adapted
+1,server,mosquitto,internal,Node-RED,0
+1,device,0xecf64cfffef26803,internal,Node-RED,0
+1,payload output,state,internal,Node-RED,0
+2,label,State,freeChoice,,
+4,label,Plug,freeChoice,,
+4,on payload,ON,internal,Zigbee2MQTT,0
+4,off payload,OFF,internal,Zigbee2MQTT,0
+5,server,mosquitto,internal,Node-RED,0
+5,device,0xecf64cfffef26803,internal,Node-RED,0
+5,command,state,internal,Node-RED,0

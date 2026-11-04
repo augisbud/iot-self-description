@@ -1,0 +1,3 @@
+function,status,note
+F3,works,"Equipment tab of Overview after a page reload. Shows ? until the first state message. Same state as Zigbee2MQTT."
+F4,works,"Switch on the Equipment tab changed the plug LED, ON and OFF. Same state in Zigbee2MQTT."

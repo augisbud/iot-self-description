@@ -1,0 +1,3 @@
+function,status,note
+F1,works,"Text node on the dashboard. Value 23.9 with no unit. The user compared it with Zigbee2MQTT: same value."
+F2,works,"Text node on the dashboard. Value 99 after a breath on the sensor. No unit. The user compared it with Zigbee2MQTT: same value."
