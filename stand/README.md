@@ -191,7 +191,7 @@ On the Zigbee evening only:
 
 1. Connect the CC2531 through a USB extension cable.
 2. Find the adapter path with `ls /dev/serial/by-id/`.
-3. Write the path to the file `stand/.env`, for example `ZIGBEE_ADAPTER=/dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X00124B0018E2B7B1-if00`.
+3. Optional: write the path to the file `stand/.env`. If the file is not there, Compose uses `/dev/ttyACM0`. Example: `ZIGBEE_ADAPTER=/dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X00124B0018E2B7B1-if00`.
 4. Start the service with `docker compose --profile zigbee up -d`.
 
 The folder `zigbee2mqtt/data/` contains the Zigbee network key. Git ignores this folder.
