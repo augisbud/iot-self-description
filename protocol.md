@@ -260,6 +260,10 @@ A follows the official documentation. If a page gives more than one method, A us
 | 2026-11-04 | v1 | HA end includes the Devices view of the default dashboard. | Pilot: HA shows new devices there with no action. |
 | 2026-11-04 | v1 | Action rules 8 and 9. | Pilot: "Skip and finish" dialog, and the Zigbee2MQTT frontend correction. |
 | 2026-11-04 | v1 | `pair-Z` has the container `device` and is not in the metrics. | Pilot: the factory reset is on the device. |
+| 2026-11-04 | after v1 | Deviation: `Z-openhab` and `Z-nodered` runs were in the same session as the HA runs, with no stand reset. openHAB and Node-RED were still at their start state. | Zigbee is available on one evening. |
+| 2026-11-04 | after v1 | openHAB end is the Equipment tab of the Overview page, after a page reload. | The Overview tab stayed empty, and the Equipment tab needs a reload. |
+| 2026-11-04 | after v1 | Deviation: we checked the logs of the Z runs against recording frames, one frame every 15 to 25 s. The second rater checks the full recordings. | Time. |
+| 2026-11-04 | after v1 | Open question: `P1-Z-openhab` has a restart, and the Inbox entries appeared after it. The B session checks if the restart is necessary. | One run does not show the cause. |
 
 ## References
 
