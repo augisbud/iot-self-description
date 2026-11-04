@@ -1,1 +1,6 @@
 step,name,value,source,produced_in,adapted
+1,ZIGBEE_ADAPTER,/dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X00124B001CCE28A3-if00,environmentFixed,,
+3,Devices found,CC2531 (zstack /dev/ttyACM0),internal,Zigbee2MQTT,0
+3,mqtt.server,mqtt://mosquitto:1883,environmentFixed,,
+3,homeassistant.enabled,true,documentationDirect,,
+4,frontend.enabled,true,documentationDirect,,

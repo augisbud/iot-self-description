@@ -1,1 +1,3 @@
 function,status,note
+F1,works,"pilot. HA created the entity with no action. Shown on the Devices view of the default dashboard. HA 23.0 C, Zigbee2MQTT 23 C."
+F2,works,"pilot. HA created the entity with no action. Shown on the Devices view of the default dashboard. HA 42 %, Zigbee2MQTT 42 %."

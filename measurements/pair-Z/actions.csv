@@ -1,0 +1,4 @@
+step,time,container,action,elements
+1,21:28,Zigbee2MQTT,permit join (all),
+2,21:29,device,factory reset TS0601 (pairing mode),
+3,21:31,device,factory reset TRETAKT (pairing mode),

@@ -1,1 +1,6 @@
 step,time,container,action,elements
+1,21:20,OS (shell),correction: write ZIGBEE_ADAPTER to ~/.env (wrong folder; no effect),
+2,21:21,OS (shell),docker compose --profile zigbee up -d,
+3,21:23,Zigbee2MQTT,submit onboarding form,
+4,21:26,OS (shell),correction: set frontend.enabled in configuration.yaml (the form showed enabled; the file had false),
+5,21:26,OS (shell),correction: restart zigbee2mqtt,
