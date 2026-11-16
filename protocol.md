@@ -13,6 +13,8 @@ v1, 2026-11-04. Tag: `protocol-v1`. Section 15 lists the changes after the pilot
 
 **Control:** on HA, Z, B and C all use HA MQTT Discovery, so their P2 results must be equal. If they are not equal, the procedure has an error. We correct it and record the change in section 15.
 
+Node-RED does not use HA MQTT Discovery, so B on Node-RED is the A procedure. Thus we know the B part of H1.3 and the Node-RED part of H2 for B before the measurement.
+
 ## 2. Approaches, devices, functions
 
 | Approach | Path |
@@ -34,9 +36,11 @@ A, B and C use the same topics and payloads. Only the description layer changes.
 
 The sensor publishes every 10 s. The relay publishes its state when it connects and after each change. State messages do not use the retain flag. B and C publish HA MQTT Discovery in the same format as Zigbee2MQTT (`measurements/discovery-Z.txt`).
 
+The TD of C describes each topic as one property of the type `object`. The fields of the payload are the fields of the object.
+
 | Pair | Z | ESP32 | Functions |
 |---|---|---|---|
-| Sensor | Tuya TS0601 `_TZE200_a8sdabtg` | XIAO ESP32-C3 + SHT31-F | F1 temperature (read), F2 humidity (read) |
+| Sensor | HOBEIAN ZG-227Z (Zigbee model `TS0601`, manufacturer code `_TZE200_a8sdabtg`) | XIAO ESP32-C3 + SHT31-F | F1 temperature (read), F2 humidity (read) |
 | Switch | IKEA TRETAKT | DevKit V1 + relay | F3 state (read), F4 on/off (write) |
 
 Extra functions of a device (battery, link quality) are recorded but not compared.
@@ -57,7 +61,7 @@ Each session starts from a reset stand (`stand/README.md`, "Reset the stand").
 
 | Part | Content | Use |
 |---|---|---|
-| P0 | Platform onboarding (administrator, location, units) | Recorded once for each platform. Not compared. |
+| P0 | Platform onboarding (administrator, location, units). On openHAB, the administrator only (section 15). | Recorded once for each platform. Not compared. |
 | P1 | Approach setup: MQTT integration, binding, node package, Zigbee2MQTT, gateway | One-time cost (RQ4) |
 | P2 | Integration of one device | Main measurement (RQ1, RQ2) |
 
@@ -162,7 +166,7 @@ For internal parameters, we also record the producing container and whether the 
 
 **Firmware values (our adaptation of [20b]).** [20b] counts a parameter as internal only if an action in the same procedure produced it. The firmware exists before P2. We count values that the firmware defines (topics, payload fields) as internal, produced in the firmware container. Without this rule, A always has `ParamCrossContext` = 0.
 
-A value that the platform offers in a list is internal, produced in the platform container.
+**List values (our adaptation of [20b]).** For [20b], an internal value is a value that the system produced earlier in the procedure. We also count a value that the platform offers in a list as internal, produced in the platform container.
 
 Memory complexity [20] is not measured. The procedures are short, and `ParamCrossContext` covers values that move between contexts.
 
@@ -170,9 +174,12 @@ Memory complexity [20] is not measured. The procedures are short, and `ParamCros
 
 - **Configuration elements:** platform objects that an action creates or changes (HA entity or YAML block, openHAB thing, channel or item, Node-RED node). Objects that the platform creates with no action are not elements. We name them in the `note` column of `functions.csv`.
 - **Lines of code** for each layer: 1 firmware, 2 message schema, 3 device description, 4 platform configuration, 5 adapter code (gateway, translator). No blank lines, no comment lines. We keep the diffs.
-- **Clicks** from the screen recording [22, C4.1]. Secondary.
-- **Time** from the first action to the end [22, C4.2]. Secondary, because of the learning effect.
+- **Clicks** from the screen recording. Secondary. [22, C4.1] counts clicks for a different task, an automation rule.
+- **Time** from the first action to the end. Secondary, because of the learning effect. [22, C4.2] measures the time for the same automation rule task.
 - **DP** = 1 - C_port / C_new [24]. C_port: work to make a working device work on a new platform. C_new: approach A on the new platform. Both use P2 only, as the sum of both devices. P1 is a one-time cost (RQ4). Calculated for `NumActions`, `ParamUseCount` and lines of code. The firmware is not included. The three cost measures are our choice.
+  - In [24], the cost to redevelop is the cost to make the same unit again for the target. We use approach A as that cost. This is our adaptation.
+  - With this definition, DP depends on the target platform only, not on the source platform. DP for A is 0.
+  - DP uses the same counts as H1. H2 is not independent of H1.
 
 ## 10. Decision rules
 
@@ -226,6 +233,7 @@ Source: [w3c/wot-testing](https://github.com/w3c/wot-testing), commit `ceeed446f
 - **Exclude:** TDs that `sdf-wot-converter` generated, duplicates (same title and same affordance names), and TDs that the Eclipse Thingweb validator rejects. We report the number for each cause.
 - **Simple types:** `boolean`, `number`, `integer`, and `string` with `enum`. We report other properties (`string` with no `enum`, no type) separately.
 - **Mapping table:** committed before the first corpus run. The translator uses only this table.
+- **Flat objects:** an `object` property that has only simple-type fields becomes one HA entity for each field, with a value template for the field. We report these properties as a subgroup of the `object` group. H3 and its limits do not change.
 - **Levels:** description and protocol. Description: HA MQTT Discovery can express the type, unit, limits, values and direction. Protocol: the TD has an MQTT form for the element. H3 uses the description level.
 - **Check:** we classify a random sample of 30 TDs by hand and report the agreement with the translator. The seed of the sample is in the repository.
 
@@ -239,7 +247,7 @@ For each run, in `measurements/<run>/`. P0 and P1 use `P0-<platform>` and `P1-<a
 | `parameters.csv` | `step,name,value,source,produced_in,adapted` |
 | `functions.csv` | `function,status,note` |
 
-The logs are written during the run, checked against the screen recording, and committed after the run. The recording shows the mouse clicks. Recordings stay outside the repository. A script calculates the metrics from the logs and the tree.
+The logs are written during the run, checked against the screen recording, and committed after the run. The recording shows the mouse clicks. Recordings stay outside the repository. The script `scripts/metrics.py` calculates the metrics from the logs and the tree.
 
 We save the retained `homeassistant/#` messages one time for each of Z, B and C, in `measurements/discovery-<approach>.txt`.
 
@@ -264,6 +272,22 @@ A follows the official documentation. If a page gives more than one method, A us
 | 2026-11-04 | after v1 | openHAB end is the Equipment tab of the Overview page, after a page reload. | The Overview tab stayed empty, and the Equipment tab needs a reload. |
 | 2026-11-04 | after v1 | Deviation: we checked the logs of the Z runs against recording frames, one frame every 15 to 25 s. The second rater checks the full recordings. | Time. |
 | 2026-11-04 | after v1 | Open question: `P1-Z-openhab` has a restart, and the Inbox entries appeared after it. The B session checks if the restart is necessary. | One run does not show the cause. |
+| 2026-11-12 | after v1 | Section 2 gives the sensor the name that Zigbee2MQTT shows: HOBEIAN ZG-227Z. | `TS0601` is only the Zigbee model. |
+| 2026-11-12 | after v1 | Section 8 marks the rule for list values as our adaptation. The rule did not change. | [20b] defines internal as produced earlier in the procedure. |
+| 2026-11-12 | after v1 | Section 9 states that approach A as `C_new` is our adaptation. DP depends on the target platform only, and H2 is not independent of H1. The definition did not change. | [24] uses the cost to redevelop the same unit. |
+| 2026-11-12 | after v1 | Section 9 does not cite [22, C4.1] and [22, C4.2] as the source of the click and time metrics. | [22] measures them for an automation rule, not for a device integration. |
+| 2026-11-12 | after v1 | Section 1 states that we know the B result on Node-RED before the measurement. | Node-RED does not use HA MQTT Discovery. |
+| 2026-11-12 | after v1 | Comparison with [22, Table 10]: C3.2 counts the steps to set up the system and add the sensor. We compare it with P0 + P1 + P2 of A for the sensor. | The earlier plan compared P2 only. |
+| 2026-11-12 | after v1 | Deviation: `P0-openhab` has only the administrator. It has no location and no units (section 4). | Found in the log audit. |
+| 2026-11-12 | after v1 | All later openHAB sessions repeat `P0-openhab` as logged: the administrator only. | Z on openHAB had this P0, and all approaches must start from the same state. |
+| 2026-11-12 | after v1 | Correction of a log: the `unit` parameter of `Z-openhab-sensor` has the source freeChoice, not internal from Zigbee2MQTT. `ParamCrossContext` changes from 1 to 0, and `ParamSourceScore` from 0 to 1. | openHAB offered °F because `P0-openhab` set no units. The user selected °C. openHAB converts the value, so the two units are a free choice. |
+| 2026-11-12 | after v1 | The message schema of section 2 stays. The TD of C describes each topic as one `object` property. | TD 1.1 has no term that points a property to one field of a payload. The [WoT MQTT Binding](https://w3c.github.io/wot-binding-templates/bindings/protocols/mqtt/) (read 2026-11-12) gives each affordance its own topic. A schema change after the tag makes A and C easier. |
+| 2026-11-12 | after v1 | Section 13 adds the rule for flat objects and the subgroup in the corpus report. H3 and its limits do not change. | Our two devices have `object` properties, and H3 puts `object` properties in the group with loss. |
+| 2026-11-12 | after v1 | On Node-RED, the nodes that C needs to get one field from the object are P2 actions. | The Thingweb nodes give the full property value. |
+| 2026-11-15 | after v1 | The relay accepts only the JSON command payloads of section 2. The B discovery message gives them in `payload_on` and `payload_off`, and gives `state_on` and `state_off`. | Zigbee2MQTT sends `ON` with no JSON to its `/set` topic. Section 2 has one command payload, so A has one value to supply. |
+| 2026-11-15 | after v1 | The relay publishes its state after each valid command, also when the state does not change. | A platform that did not get the first state message gets the state after the first command. |
+| 2026-11-15 | after v1 | The B discovery messages have no `availability` field. | Section 2 has no availability topic. |
+| 2026-11-12 | after v1 | Limit of the LLM prediction: the query did not give the message schema of section 2. The answer assumed a relay payload of `ON` / `OFF` with no JSON. | Found in the audit. The query is not sent again. |
 
 ## References
 
