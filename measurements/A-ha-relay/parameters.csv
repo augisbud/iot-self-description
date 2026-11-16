@@ -1,0 +1,11 @@
+step,name,value,source,produced_in,adapted
+1,name,ESP32 Relay,freeChoice,,
+2,type of entity,Switch,internal,Home Assistant,0
+2,entity name,Relay,freeChoice,,
+4,command topic,esp32/relay/set,internal,firmware: relay,0
+4,state topic,esp32/relay,internal,firmware: relay,0
+4,value template,{{ value_json.state }},internal,firmware: relay,1
+4,payload off,"{""state"":""OFF""}",internal,firmware: relay,0
+4,payload on,"{""state"":""ON""}",internal,firmware: relay,0
+4,state off,OFF,internal,firmware: relay,0
+4,state on,ON,internal,firmware: relay,0

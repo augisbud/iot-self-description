@@ -1,0 +1,5 @@
+step,time,container,action,elements
+1,22:41,Home Assistant,add MQTT device: submit device details,device
+2,22:41,Home Assistant,submit entity settings for Relay,
+3,22:41,Home Assistant,submit switch details for Relay,
+4,22:42,Home Assistant,submit MQTT settings for Relay,relay entity
