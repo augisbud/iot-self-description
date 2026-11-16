@@ -1,0 +1,2 @@
+step,time,container,action,elements
+1,20:36,Home Assistant,add MQTT integration and submit broker form,

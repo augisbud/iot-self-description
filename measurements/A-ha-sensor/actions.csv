@@ -1,0 +1,24 @@
+step,time,container,action,elements
+1,20:36,Home Assistant,add MQTT device: submit device details,device
+2,20:37,Home Assistant,submit entity settings for Temperature,
+3,20:37,Home Assistant,correction: submit sensor details for Temperature with the unit C (HA refused the unit),
+4,20:37,Home Assistant,submit sensor details for Temperature,
+5,20:37,Home Assistant,submit MQTT settings for Temperature,temperature entity
+6,20:38,Home Assistant,correction: add a second MQTT device Humidity: submit device details,
+7,20:38,Home Assistant,correction: submit entity settings for the second device,
+8,20:38,Home Assistant,correction: submit sensor details for the second device,
+9,20:38,Home Assistant,correction: submit MQTT settings for the second device,
+10,20:39,Home Assistant,correction: add entity to ESP32 sensor: submit entity settings with the type Alarm control panel,
+11,20:39,Home Assistant,correction: submit alarm details (stopped at the MQTT settings page),
+12,20:40,Home Assistant,correction: add entity to ESP32 sensor: submit entity settings for Humidity (not saved),
+13,20:40,Home Assistant,correction: submit sensor details for Humidity (not saved),
+14,20:41,Home Assistant,correction: submit MQTT settings for Humidity (not saved),
+15,20:41,Home Assistant,correction: delete the second MQTT device Humidity,
+16,20:42,Home Assistant,correction: submit entity settings with the type Alarm control panel again,
+17,20:42,Home Assistant,add entity to ESP32 sensor: submit entity settings for Humidity,
+18,20:42,Home Assistant,submit sensor details for Humidity,
+19,20:42,Home Assistant,submit MQTT settings for Humidity,
+20,20:42,Home Assistant,save changes,humidity entity
+21,20:43,Home Assistant,correction: update entity properties: select the Humidity entity,
+22,20:43,Home Assistant,correction: submit sensor details for Humidity again,
+23,20:43,Home Assistant,correction: change the state topic of Humidity from esp32/state to esp32/sensor,

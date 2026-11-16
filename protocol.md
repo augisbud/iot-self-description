@@ -290,6 +290,8 @@ A follows the official documentation. If a page gives more than one method, A us
 | 2026-11-12 | after v1 | Limit of the LLM prediction: the query did not give the message schema of section 2. The answer assumed a relay payload of `ON` / `OFF` with no JSON. | Found in the audit. The query is not sent again. |
 | 2026-11-16 | after v1 | Deviation: A on Node-RED uses `@flowfuse/node-red-dashboard` 1.37.0. Z used 1.35.0. | The palette manager installs only the latest version. |
 | 2026-11-16 | after v1 | The answer to the Node-RED dialog "Enable Update Notifications" is not an action. | The dialog is not part of an approach, and Node-RED has no P0. |
+| 2026-11-16 | after v1 | In a dialog with more than one page, each page that the user submits is one action. A menu item that only opens a page is not an action. A menu item that saves the configuration is an action. | The HA dialog for an MQTT device has a page for each group of fields. `P0-ha` counts pages in the same way. |
+| 2026-11-16 | after v1 | A on HA uses the first method of the MQTT Sensor page (read 2026-11-16): an MQTT device added in the UI, not YAML. | Section 14: A uses the first method on the page. |
 
 ## References
 
