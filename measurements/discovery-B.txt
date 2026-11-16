@@ -34,3 +34,23 @@ homeassistant/sensor/esp32_sensor/humidity/config {
   "unit_of_measurement": "%",
   "value_template": "{{ value_json[\"humidity\"] }}"
 }
+homeassistant/switch/esp32_relay/switch/config {
+  "command_topic": "esp32/relay/set",
+  "default_entity_id": "switch.esp32_relay",
+  "device": {
+    "identifiers": ["esp32_relay"],
+    "manufacturer": "DIY",
+    "model": "ESP32 DevKit V1 + relay",
+    "name": "esp32_relay"
+  },
+  "name": null,
+  "object_id": "esp32_relay",
+  "origin": {"name": "iot-self-description"},
+  "payload_off": "{\"state\": \"OFF\"}",
+  "payload_on": "{\"state\": \"ON\"}",
+  "state_off": "OFF",
+  "state_on": "ON",
+  "state_topic": "esp32/relay",
+  "unique_id": "esp32_relay_switch",
+  "value_template": "{{ value_json[\"state\"] }}"
+}
