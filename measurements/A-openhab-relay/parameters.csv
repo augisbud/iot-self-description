@@ -1,0 +1,14 @@
+step,name,value,source,produced_in,adapted
+2,thing type,Generic MQTT Thing,internal,openHAB,0
+2,thing id,switch,freeChoice,,
+2,label,Switch,freeChoice,,
+2,bridge,MQTT Broker,internal,openHAB,0
+3,channel id,switch,freeChoice,,
+3,label,Switch,freeChoice,,
+3,channel type,On/Off Switch,internal,openHAB,0
+3,state topic,esp32/relay,internal,firmware: relay,0
+3,command topic,esp32/relay/set,internal,firmware: relay,0
+3,incoming value transformation,JSONPATH:$.state,internal,firmware: relay,1
+3,outgoing value format,"{""state"":""%s""}",internal,firmware: relay,1
+4,thing,Switch,internal,openHAB,0
+4,channel,switch,internal,openHAB,0

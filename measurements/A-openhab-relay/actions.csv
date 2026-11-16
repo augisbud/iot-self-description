@@ -1,0 +1,7 @@
+step,time,container,action,elements
+1,22:30,openHAB,correction: add trigger channel switch to the MQTT broker thing (wrong thing; a broker thing has no state or command topic),
+2,22:31,openHAB,create generic MQTT thing,thing
+3,22:32,openHAB,add channel switch,channel
+4,22:32,openHAB,create equipment from thing with switch point,equipment; switch item
+5,22:34,openHAB,correction: edit channel switch (the outgoing format was in the field Outgoing Value Transformation; openHAB sent plain ON and OFF),
+6,22:35,openHAB,correction: edit channel switch (clear Outgoing Value Transformation and set Outgoing Value Format),
