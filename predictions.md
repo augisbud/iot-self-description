@@ -9,7 +9,7 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | Batch | Rows | Date |
 |---|---|---|
 | 1 | Z (P2, P1, DP) | 2026-11-04 |
-| 2 | A, B (P2, P1, DP) | |
+| 2 | A, B (P2, P1, DP) | 2026-11-16 |
 | 3 | C (P2, P1, DP), TD corpus, developer cost | |
 
 ### P2: device integration
@@ -22,18 +22,18 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | Z-openhab-relay | 2-3 | 0 | 1 | 0 | 0 | 2-3 | 2 |
 | Z-nodered-sensor | 8 | 0 | 6 | 3 | 2 | 4 | 2 |
 | Z-nodered-relay | 9 | 0 | 7 | 3 | 1 | 5 | 2 |
-| A-ha-sensor | | | | | | | |
-| A-ha-relay | | | | | | | |
-| A-openhab-sensor | | | | | | | |
-| A-openhab-relay | | | | | | | |
-| A-nodered-sensor | | | | | | | |
-| A-nodered-relay | | | | | | | |
-| B-ha-sensor | | | | | | | |
-| B-ha-relay | | | | | | | |
-| B-openhab-sensor | | | | | | | |
-| B-openhab-relay | | | | | | | |
-| B-nodered-sensor | | | | | | | |
-| B-nodered-relay | | | | | | | |
+| A-ha-sensor | 6 | 0 | 10 | 6 | 0 | 4 | 2 |
+| A-ha-relay | 6 | 0 | 10 | 6 | 0 | 4 | 2 |
+| A-openhab-sensor | 6 | 0 | 12 | 6 | 0 | 6 | 2 |
+| A-openhab-relay | 6 | 0 | 12 | 6 | 0 | 6 | 2 |
+| A-nodered-sensor | 7 | 0 | 6 | 6 | 0 | 4 | 2 |
+| A-nodered-relay | 7 | 0 | 4 | 6 | 0 | 4 | 2 |
+| B-ha-sensor | 2 | 0 | 2 | 0 | 0 | 2 | 2 |
+| B-ha-relay | 1 | 0 | 1 | 0 | 0 | 1 | 2 |
+| B-openhab-sensor | 2 | 0 | 4 | 0 | 0 | 4 | 2 |
+| B-openhab-relay | 2 | 0 | 2 | 0 | 0 | 3 | 2 |
+| B-nodered-sensor | 7 | 0 | 8 | 0 | 0 | 4 | 2 |
+| B-nodered-relay | 7 | 0 | 10 | 2 | 0 | 4 | 2 |
 | C-ha-sensor | | | | | | | |
 | C-ha-relay | | | | | | | |
 | C-openhab-sensor | | | | | | | |
@@ -46,8 +46,8 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | | Zigbee2MQTT or gateway | HA | openHAB | Node-RED |
 |---|---|---|---|---|
 | Z | 3 | 2 | 2 | 3 |
-| A | - | | | |
-| B | - | | | |
+| A | - | 1 | 4 | 4 |
+| B | - | 1 | 4 | 4 |
 | C | | | | |
 
 ### DP (NumActions)
@@ -55,8 +55,8 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | | HA -> openHAB | HA -> Node-RED | openHAB -> Node-RED |
 |---|---|---|---|
 | Z | 0.63-0.75 | 0 | 0 |
-| A | | | |
-| B | | | |
+| A | 0 | 0 | 0 |
+| B | 0.67 | 0 | 0 |
 | C | | | |
 
 ### TD corpus (% with no loss)
@@ -80,6 +80,18 @@ Batch 1:
 - `Z-nodered`: `mqtt in`, JSON parse, one dashboard node for each value, one Deploy.
 - P1 Node-RED: two packages and the broker. No separate dashboard page or group.
 - DP: sum of both devices. `C_port`: 4-6 to openHAB, 17 to Node-RED. `C_new`: my estimate for A, 16 on openHAB, 17 on Node-RED.
+
+Batch 2 (written after the Z runs and the LLM answer):
+
+- `A-nodered`: one `in` node and one dashboard node for each value, one Deploy. Sensor: broker and topic in each `in` node, the unit in each text node. Relay: one `in` node, one `out` node, two dashboard nodes with no values.
+- `A-openhab`: one thing, one item and one sitemap entry for each value. Thing: broker, topic. Item: thing. Sitemap entry: item, title, unit. The relay is the same.
+- `A-ha`: for each value, create an entity, attach it to MQTT (broker, topic, entity) and show it in the view. I have not done this in HA before. The relay is the same.
+- A: I copy each topic as it is, so `ParamAdaptCount` is 0.
+- `B-ha`: the device shows in HA with its units. One overview entry for each entity.
+- `B-openhab`, `B-nodered`: equal to the measured Z runs.
+- Functions: the firmware passes the bench check first.
+- P1: equal to the measured Z setup on each platform.
+- DP: calculated from the P2 rows, sum of both devices. `C_port` for B: 4 to openHAB, 14 to Node-RED. `C_new`: 12 on openHAB, 14 on Node-RED.
 
 ## 2. LLM query
 
