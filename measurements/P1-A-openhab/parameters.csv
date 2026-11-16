@@ -1,0 +1,5 @@
+step,name,value,source,produced_in,adapted
+1,binding,MQTT Binding,internal,openHAB,0
+2,transformation,JSONPATH Transformation,internal,openHAB,0
+3,thing type,MQTT Broker,internal,openHAB,0
+3,broker host,mosquitto,environmentFixed,,

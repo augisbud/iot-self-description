@@ -1,0 +1,17 @@
+step,name,value,source,produced_in,adapted
+1,thing type,Generic MQTT Thing,internal,openHAB,0
+1,label,ESP32 sensor,freeChoice,,
+1,bridge,MQTT Broker,internal,openHAB,0
+2,channel id,temperature,freeChoice,,
+2,label,Temperature,freeChoice,,
+2,channel type,Number Value,internal,openHAB,0
+2,state topic,esp32/sensor,internal,firmware: sensor,0
+2,incoming value transformation,JSONPATH:$.temperature,internal,firmware: sensor,1
+3,channel id,humidity,freeChoice,,
+3,label,Humidity,freeChoice,,
+3,channel type,Number Value,internal,openHAB,0
+3,state topic,esp32/sensor,internal,firmware: sensor,0
+3,incoming value transformation,JSONPATH:$.humidity,internal,firmware: sensor,1
+4,thing,ESP32 sensor,internal,openHAB,0
+4,channel,temperature,internal,openHAB,0
+4,channel,humidity,internal,openHAB,0
