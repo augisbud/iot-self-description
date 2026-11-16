@@ -1,0 +1,11 @@
+step,name,value,source,produced_in,adapted
+1,server,mosquitto:1883,internal,Node-RED,0
+1,topic,esp32/relay,internal,firmware: relay,0
+1,output,a parsed JSON object,internal,Node-RED,0
+2,server,mosquitto:1883,internal,Node-RED,0
+2,topic,esp32/relay/set,internal,firmware: relay,0
+3,label,Relay,freeChoice,,
+3,value,msg.payload.state,internal,firmware: relay,1
+5,label,Relay,freeChoice,,
+5,on payload,"{""state"": ""ON""}",internal,firmware: relay,0
+5,off payload,"{""state"": ""OFF""}",internal,firmware: relay,0

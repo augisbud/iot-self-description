@@ -1,0 +1,3 @@
+function,status,note
+F3,works,"Dashboard page at 22:25. The first load showed Cannot GET /dashboard/, and the page showed after a reload. The text was empty until the first command, because the relay state message is not retained. Then it showed ON and OFF after each command."
+F4,works,"Dashboard switch ON and OFF, two cycles at 22:25. The text followed each command. The user heard the relay click."
