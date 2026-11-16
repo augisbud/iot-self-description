@@ -170,7 +170,7 @@ Each measurement starts from a reset stand. The reset deletes the data of all pl
 cd ~/iot-self-description/stand
 docker compose down
 sudo rm -rf homeassistant/config openhab mosquitto/data
-find nodered/data -mindepth 1 ! -name .gitkeep -exec sudo rm -rf {} +
+find nodered/data -mindepth 1 -maxdepth 1 ! -name .gitkeep -exec sudo rm -rf {} +
 docker compose up -d
 ```
 
