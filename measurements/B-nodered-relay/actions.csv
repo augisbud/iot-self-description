@@ -1,0 +1,8 @@
+step,time,container,action,elements
+1,22:16,Node-RED,create mqtt in node,mqtt in node
+2,22:16,Node-RED,create text node State,text node
+3,22:16,Node-RED,wire mqtt in node to State text node,
+4,22:17,Node-RED,create switch node Relay,switch node
+5,22:17,Node-RED,create mqtt out node,mqtt out node
+6,22:17,Node-RED,wire switch node to mqtt out node,
+7,22:17,Node-RED,Deploy,
