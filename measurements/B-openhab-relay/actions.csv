@@ -1,0 +1,7 @@
+step,time,container,action,elements
+1,22:01,openHAB,correction: accept Inbox entry as thing (error Conflict; 2 minutes after the binding installation),
+2,22:05,openHAB,correction: accept Inbox entry as thing (error Conflict; 6 minutes after the binding installation and no restart),
+3,22:07,openHAB,correction: accept Inbox entry as thing after the restart (error Conflict),
+4,22:08,openHAB,correction: accept Inbox entry as thing after the restart (error Conflict),
+5,22:08,openHAB,accept Inbox entry as thing,thing
+6,22:08,openHAB,create equipment from thing with switch point,equipment; switch item

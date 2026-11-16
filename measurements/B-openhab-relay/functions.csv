@@ -1,0 +1,3 @@
+function,status,note
+F3,works,"Equipment tab of Overview after a page reload at 22:08. The card esp32_relay shows the point MQTT Switch with its state."
+F4,works,"Switch on the Equipment tab, ON and OFF two times at 22:09. The toggle followed each command."

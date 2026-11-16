@@ -1,0 +1,4 @@
+step,name,value,source,produced_in,adapted
+5,inbox entry,esp32_relay,internal,openHAB,0
+6,thing,esp32_relay,internal,openHAB,0
+6,channel,switch,internal,openHAB,0
