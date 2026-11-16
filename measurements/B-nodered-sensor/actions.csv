@@ -1,0 +1,7 @@
+step,time,container,action,elements
+1,21:35,Node-RED,create mqtt in node,mqtt in node
+2,21:35,Node-RED,create text node Temperature,text node
+3,21:35,Node-RED,wire mqtt in node to Temperature text node,
+4,21:35,Node-RED,create text node Humidity from a copy of the Temperature node,text node
+5,21:35,Node-RED,wire mqtt in node to Humidity text node,
+6,21:35,Node-RED,Deploy,

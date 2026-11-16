@@ -1,0 +1,3 @@
+step,time,container,action,elements
+1,21:34,Node-RED,install @flowfuse/node-red-dashboard 1.37.0,
+2,21:34,Node-RED,create mqtt-broker config node,mqtt-broker
