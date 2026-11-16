@@ -1,0 +1,2 @@
+step,time,container,action,elements
+1,21:07,Home Assistant,correction: assign the device to the area Living Room in the dialog Name and assign (not necessary; Z closed this dialog with Skip and finish),device
