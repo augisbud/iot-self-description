@@ -1,0 +1,9 @@
+step,time,container,action,elements
+1,21:17,openHAB,correction: accept Inbox entry as thing (error Conflict; the binding was not ready),
+2,21:17,openHAB,correction: accept Inbox entry as thing (error Conflict),
+3,21:17,openHAB,correction: accept Inbox entry as thing (error Conflict),
+4,21:18,openHAB,correction: accept Inbox entry as thing (error Conflict),
+5,21:21,openHAB,correction: accept Inbox entry as thing after the restart (error Conflict),
+6,21:22,openHAB,correction: accept Inbox entry as thing after the restart (error Conflict),
+7,21:23,openHAB,accept Inbox entry as thing,thing
+8,21:24,openHAB,create equipment from thing with temperature and humidity points,equipment; temperature item; humidity item

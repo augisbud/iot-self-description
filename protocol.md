@@ -292,6 +292,7 @@ A follows the official documentation. If a page gives more than one method, A us
 | 2026-11-16 | after v1 | The answer to the Node-RED dialog "Enable Update Notifications" is not an action. | The dialog is not part of an approach, and Node-RED has no P0. |
 | 2026-11-16 | after v1 | In a dialog with more than one page, each page that the user submits is one action. A menu item that only opens a page is not an action. A menu item that saves the configuration is an action. | The HA dialog for an MQTT device has a page for each group of fields. `P0-ha` counts pages in the same way. |
 | 2026-11-16 | after v1 | A on HA uses the first method of the MQTT Sensor page (read 2026-11-16): an MQTT device added in the UI, not YAML. | Section 14: A uses the first method on the page. |
+| 2026-11-16 | after v1 | Answer to the open question of 2026-11-04, from `B-openhab-sensor`: the Inbox entry shows with no restart, 2 minutes after the installation of the Home Assistant binding. To accept the entry gave the error Conflict six times, four before a restart of openHAB and two in the first minute after it. It worked 3 minutes after the restart. The log of openHAB shows "No binding found that supports creating a thing of type homeassistant:device". The run does not show if the restart was necessary. A later openHAB session waits 5 minutes with no restart. | The binding starts slowly on the Pi. |
 
 ## References
 
