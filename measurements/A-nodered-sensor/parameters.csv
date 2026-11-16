@@ -1,0 +1,8 @@
+step,name,value,source,produced_in,adapted
+1,server,localhost:1883,internal,Node-RED,0
+1,topic,esp32/sensor,internal,firmware: sensor,0
+1,output,a parsed JSON object,internal,Node-RED,0
+2,label,Temperature,freeChoice,,
+2,value,msg.payload.temperature,internal,firmware: sensor,1
+6,label,Humidity,freeChoice,,
+6,value,msg.payload.humidity,internal,firmware: sensor,1

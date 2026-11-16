@@ -288,6 +288,7 @@ A follows the official documentation. If a page gives more than one method, A us
 | 2026-11-15 | after v1 | The relay publishes its state after each valid command, also when the state does not change. | A platform that did not get the first state message gets the state after the first command. |
 | 2026-11-15 | after v1 | The B discovery messages have no `availability` field. | Section 2 has no availability topic. |
 | 2026-11-12 | after v1 | Limit of the LLM prediction: the query did not give the message schema of section 2. The answer assumed a relay payload of `ON` / `OFF` with no JSON. | Found in the audit. The query is not sent again. |
+| 2026-11-16 | after v1 | Deviation: A on Node-RED uses `@flowfuse/node-red-dashboard` 1.37.0. Z used 1.35.0. | The palette manager installs only the latest version. |
 
 ## References
 

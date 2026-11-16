@@ -1,0 +1,5 @@
+step,time,container,action,elements
+1,20:09,Node-RED,install @flowfuse/node-red-dashboard 1.37.0,
+2,20:10,Node-RED,create mqtt-broker config node,mqtt-broker
+3,20:11,Node-RED,correction: change broker server from localhost to mosquitto,
+4,20:12,Node-RED,correction: Deploy again after the broker change,
