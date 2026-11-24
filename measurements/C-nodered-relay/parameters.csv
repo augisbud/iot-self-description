@@ -1,0 +1,14 @@
+step,name,value,source,produced_in,adapted
+2,thing,esp32_relay,internal,Node-RED,0
+2,property,relay,internal,Node-RED,0
+2,uriVariables,{},environmentFixed,,
+2,observe,true,internal,Node-RED,0
+3,link to TD,http://192.168.1.183:8088/things/urn:dev:esp32_relay,internal,gateway,1
+4,group,[Page 1] Group 1,internal,Node-RED,0
+4,value,msg.payload.state,internal,firmware: relay,1
+6,label,Relay,freeChoice,,
+6,on payload,"{""state"":""ON""}",internal,firmware: relay,0
+6,off payload,"{""state"":""OFF""}",internal,firmware: relay,0
+7,thing,esp32_relay,internal,Node-RED,0
+7,property,relay,internal,Node-RED,0
+7,uriVariables,{},environmentFixed,,

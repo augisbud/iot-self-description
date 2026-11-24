@@ -1,0 +1,10 @@
+step,name,value,source,produced_in,adapted
+1,thing,esp32_sensor,internal,Node-RED,0
+1,property,sensor,internal,Node-RED,0
+1,uriVariables,{},environmentFixed,,
+1,observe,true,internal,Node-RED,0
+2,link to TD,http://192.168.1.183:8088/things/urn:dev:esp32_sensor,internal,gateway,1
+3,label,Temperature,freeChoice,,
+3,value,msg.payload.temperature,internal,firmware: sensor,1
+5,label,Humidity,freeChoice,,
+5,value,msg.payload.humidity,internal,firmware: sensor,1

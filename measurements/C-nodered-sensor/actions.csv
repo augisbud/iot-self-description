@@ -1,0 +1,16 @@
+step,time,container,action,elements
+1,20:08,Node-RED,create read property node,read-property node
+2,20:08,Node-RED,create consumed-thing config node esp32_sensor (fetch the TD from the gateway),consumed-thing
+3,20:09,Node-RED,create text node Temperature,text node
+4,20:09,Node-RED,wire read property node to Temperature text node,
+5,20:09,Node-RED,create text node Humidity from a copy of the Temperature node,text node
+6,20:09,Node-RED,wire read property node to Humidity text node,
+7,20:09,Node-RED,Deploy,
+8,20:09,Node-RED,correction: edit Temperature text node (label was the default text),
+9,20:09,Node-RED,correction: edit Humidity text node (label and value were copied from the Temperature node),
+10,20:09,Node-RED,correction: Deploy again,
+11,20:10,Node-RED,correction: create debug node (not needed),
+12,20:10,Node-RED,correction: wire read property node to debug node,
+13,20:10,Node-RED,correction: Deploy again,
+14,20:11,Node-RED,correction: edit read property node and set Observe (with no Observe the node reads only on an input message),
+15,20:11,Node-RED,correction: Deploy again,

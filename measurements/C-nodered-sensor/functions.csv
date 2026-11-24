@@ -1,0 +1,3 @@
+function,status,note
+F1,works,"Text node on the dashboard. Values 22.6 and 22.7 with no unit at 20:11, after Observe was set. The debug node showed the same objects. Node-RED made Page 1 and Group 1 with no action."
+F2,works,"Text node on the dashboard. Values 36.1 and 36.9 with no unit at 20:11."

@@ -1,0 +1,2 @@
+step,time,container,action,elements
+1,20:03,OS (shell),docker compose --profile gateway up -d gateway,
