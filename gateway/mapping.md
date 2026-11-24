@@ -1,0 +1,122 @@
+# TD to HA MQTT Discovery mapping
+
+The translator uses only this table (`protocol.md`, section 13). We write the table from the two specifications before the first corpus run.
+
+Sources:
+
+- W3C, Web of Things (WoT) Thing Description 1.1, Recommendation, 2023-12-05: <https://www.w3.org/TR/wot-thing-description11/>
+- Home Assistant MQTT integration, documentation for 2026.11: <https://www.home-assistant.io/integrations/mqtt/> and the pages of each MQTT platform
+
+## 1. Loss
+
+The description level of `protocol.md`, section 13, checks five aspects of each affordance:
+
+| Aspect | TD terms |
+|---|---|
+| Type | `type`, `@type` is not included |
+| Unit | `unit` |
+| Limits | `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `minLength`, `maxLength`, `pattern`, `minItems`, `maxItems` |
+| Values | `enum`, `const` |
+| Direction | `readOnly`, `writeOnly`, and for an action, `input` and `output` |
+
+An affordance translates with no loss if the HA configuration can express each aspect that the TD gives. Other terms (`title`, `description`, `default`, `format`, `observable`, `safe`, `idempotent`) do not change the result. We record them in the report.
+
+If the HA configuration expresses an aspect only in part, the result is "partial". If no HA platform takes the affordance, the result is "lost".
+
+## 2. Direction of a property
+
+TD 1.1, section 5.4: the default of `readOnly` and `writeOnly` is `false`. A property with no `readOnly` term is writable.
+
+| `readOnly` | `writeOnly` | Direction |
+|---|---|---|
+| `true` | `false` | read |
+| `false` | `true` | write |
+| `false` | `false` | read and write |
+
+## 3. Properties
+
+| TD property | Direction | HA platform | HA options from the TD | Result |
+|---|---|---|---|---|
+| `boolean` | read | `binary_sensor` | `payload_on` `true`, `payload_off` `false` | no loss |
+| `boolean` | read and write, write | `switch` | `payload_on`, `payload_off`, `state_on`, `state_off` | no loss |
+| `number`, `integer` | read | `sensor` | `unit_of_measurement`, `state_class` `measurement`. `integer`: `suggested_display_precision` 0. | no loss. Partial if the TD gives a limit. |
+| `number`, `integer` | read and write, write | `number` | `min`, `max`, `step` from `multipleOf`, `unit_of_measurement`. `integer` with no `multipleOf`: `step` 1. | no loss. Partial with `exclusiveMinimum` or `exclusiveMaximum`. |
+| `string` with `enum` | read | `sensor`, `device_class` `enum` | `options` | no loss |
+| `string` with `enum` | read and write, write | `select` | `options` | no loss |
+| `string`, no `enum` | read | `sensor` | none | no loss. Partial if the TD gives a limit. |
+| `string`, no `enum` | read and write, write | `text` | `min`, `max`, `pattern` | no loss. Partial if `maxLength` is more than 255. |
+| `const` on a simple type | read | as for its type | the value is the only state | no loss |
+| flat `object` | each field | one platform for each field, as in the rows above | `value_template` for the field. For a write, `command_template` makes `{"<field>": <value>}`. | the worst result of its fields |
+| other `object` | read | `sensor` | `json_attributes_topic`, state is the number of fields | partial |
+| `array` | read | `sensor` | `json_attributes_topic`, state is the number of items | partial |
+| `object`, `array` | read and write, write | none | | lost |
+| no `type` | any | none | | lost |
+
+A flat object is an `object` with `properties`, where each field is a simple type: `boolean`, `number`, `integer`, or `string` with `enum`.
+
+If the HA platform has no state (`write` direction), the translator sets `optimistic` to `true`.
+
+If the TD has no `minimum` or no `maximum` for a `number` platform, the translator sets `min` -1e9 or `max` 1e9. The HA defaults (1 and 100) would add a limit that the TD does not give.
+
+## 4. Actions
+
+| TD action | HA platform | HA options from the TD | Result |
+|---|---|---|---|
+| no `input` | `button` | `payload_press` `{}` | no loss |
+| `input` of a simple type | the write platform of that type in section 3, `optimistic` `true` | as in section 3 | as in section 3 |
+| `input` of the type `object` or `array` | none | | lost |
+| any `output` | none | | partial for an action that HA takes, else lost |
+
+## 5. Events
+
+HA has two platforms for an event: `event` and `device_automation` (device trigger). The translator uses `event` only, because it can keep the event data as attributes.
+
+| TD event `data` | HA options from the TD | Result |
+|---|---|---|
+| none | `event_types` [the event name] | no loss |
+| `string` with `enum` | `event_types` from `enum` | no loss |
+| `boolean`, `number`, `integer`, `string`, `object`, `array` | `event_types` [the event name]. The data is an attribute. | no loss if the data has no unit, limit or `enum`. Partial if it does. |
+
+The `value_template` makes `{"event_type": "<name>", "data": <payload>}`.
+
+## 6. Units
+
+The TD `unit` is a string. TD 1.1 recommends a term from a known vocabulary, for example `om:degreeCelsius`. HA accepts any string, but a `device_class` accepts only its own units.
+
+| TD `unit` | HA `unit_of_measurement` |
+|---|---|
+| `om:degreeCelsius`, `celsius`, `°C` | `°C` |
+| `om:degreeFahrenheit`, `fahrenheit`, `°F` | `°F` |
+| `om:kelvin`, `kelvin`, `K` | `K` |
+| `om:percent`, `percent`, `%` | `%` |
+| other | the same string |
+
+The translator copies a unit that is not in the table as it is. This is not a loss: HA shows the same unit.
+
+## 7. Semantic annotations
+
+The translator sets `device_class` only from `@type` on the property or field. It does not guess the class from the unit or the name.
+
+| `@type` | HA |
+|---|---|
+| `saref:Temperature` | `device_class` `temperature` |
+| `saref:Humidity` | `device_class` `humidity` |
+| `saref:OnOffState` on a `string` with an `enum` of two values | `switch`. The value `on` (any case) is `state_on`, the other is `state_off`. |
+
+The prefix `saref:` is `https://w3id.org/saref#`. TD 1.1 uses SAREF in its examples (section 1.1, Example 2). If the unit is not valid for the class, the translator does not set the class.
+
+## 8. Thing and forms
+
+| TD | HA |
+|---|---|
+| `id` | `device.identifiers`, the base of `unique_id` |
+| `title` | `device.name` |
+| affordance name | `object_id` and the entity name |
+| affordance or field `title` | the entity name, if present |
+| MQTT form, `op` `readproperty` or `observeproperty` | `state_topic` |
+| MQTT form, `op` `writeproperty` or `invokeaction` | `command_topic` |
+| MQTT form, `op` `subscribeevent` | `state_topic` of the `event` |
+
+The output format is the one that Zigbee2MQTT publishes (`measurements/discovery-Z.txt`): one retained message for each entity on `homeassistant/<platform>/<thing>/<entity>/config`, with `origin.name` `iot-self-description-gateway`.
+
+The protocol level of `protocol.md`, section 13, is "yes" if the affordance has a form with the scheme `mqtt` or `mqtts`. If it is "no", the translator does not publish the affordance. The description level does not change.
