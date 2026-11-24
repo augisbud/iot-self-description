@@ -1,0 +1,5 @@
+step,name,value,source,produced_in,adapted
+1,inbox entry,esp32_sensor,internal,openHAB,0
+2,thing,esp32_sensor,internal,openHAB,0
+2,channel,temperature,internal,openHAB,0
+2,channel,humidity,internal,openHAB,0

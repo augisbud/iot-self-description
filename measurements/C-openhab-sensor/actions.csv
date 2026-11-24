@@ -1,0 +1,3 @@
+step,time,container,action,elements
+1,22:58,openHAB,accept Inbox entry as thing,thing
+2,22:58,openHAB,create equipment from thing with temperature and humidity points,equipment; temperature item; humidity item

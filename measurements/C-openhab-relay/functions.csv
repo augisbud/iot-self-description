@@ -1,0 +1,3 @@
+function,status,note
+F3,works,"Equipment tab of Overview at 22:59. The card esp32_relay shows the point Relay. Its state is unknown until the first command, because the state message is not retained."
+F4,works,"Switch on the Equipment tab, ON and OFF more than two times at 22:59 and 23:00. The toggle followed each command. The user heard the relay click on and off."

@@ -1,0 +1,3 @@
+function,status,note
+F1,works,"Equipment tab of Overview at 22:58. Value 21 °C, later 25 °C. openHAB offered °C, and the user did not change the unit. The points have the labels Temperature and Humidity from the TD field titles."
+F2,works,"Equipment tab of Overview at 22:58. Value 39 %, later 63 % and 40 %."

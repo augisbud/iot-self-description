@@ -1,0 +1,5 @@
+step,time,container,action,elements
+1,22:54,openHAB,install MQTT binding,
+2,22:55,openHAB,create MQTT broker thing,mqtt:broker
+3,22:55,openHAB,install Home Assistant binding,
+4,22:55,OS (shell),docker compose restart openhab,
