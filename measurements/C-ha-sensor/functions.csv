@@ -1,0 +1,3 @@
+function,status,note
+F1,works,"HA created the entity with no action. The user closed the dialog Name and assign with Skip and finish. Shown on the Devices view of the default dashboard. Value 20.7 °C at 23:07, later 22.8 °C, 25.9 °C and 23.9 °C."
+F2,works,"HA created the entity with no action. Shown on the Devices view of the default dashboard. Value 38.1 % at 23:07, later 47.6 %, 55.1 % and 46.3 %."
