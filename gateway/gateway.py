@@ -54,6 +54,7 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, code, body=None, ctype="application/json"):
         data = b"" if body is None else json.dumps(body, ensure_ascii=False).encode()
         self.send_response(code)
+        self.send_header("Access-Control-Allow-Origin", "*")
         if body is not None:
             self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))

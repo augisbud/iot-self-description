@@ -25,7 +25,7 @@ Port 8088.
 | `GET /things` | All TDs |
 | `DELETE /things/{id}` | 204. The gateway removes the discovery messages. |
 
-The Node-RED Thingweb nodes read a TD from `http://<pi>:8088/things/{id}`.
+The Node-RED Thingweb nodes read a TD from `http://<pi>:8088/things/{id}`. The browser sends this request from the Node-RED editor page, so each response has the header `Access-Control-Allow-Origin: *`.
 
 ## Environment
 
