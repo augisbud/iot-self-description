@@ -2,11 +2,17 @@
 #include <ArduinoJson.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
+#ifdef WOT_TD
+#include <HTTPClient.h>
+#endif
 
 #include "config.h"
 #include "schema.h"
 #ifdef HA_DISCOVERY
 #include "discovery.h"
+#endif
+#ifdef WOT_TD
+#include "td.h"
 #endif
 
 const int RELAY_PIN = 26;
@@ -40,6 +46,26 @@ void onMessage(char *topic, byte *data, unsigned int length) {
   digitalWrite(RELAY_PIN, relayOn ? LOW : HIGH);
   publishState();
 }
+
+#ifdef WOT_TD
+const unsigned long REGISTER_RETRY_MS = 10000;
+bool tdRegistered = false;
+unsigned long lastRegister = 0;
+
+void registerTd() {
+  if (tdRegistered || (lastRegister != 0 && millis() - lastRegister < REGISTER_RETRY_MS)) {
+    return;
+  }
+  lastRegister = millis();
+  HTTPClient http;
+  http.begin(String(GATEWAY_URL) + "/things/" + TD_ID);
+  http.addHeader("Content-Type", "application/td+json");
+  int code = http.PUT(TD);
+  http.end();
+  Serial.printf("td put %d\n", code);
+  tdRegistered = code == 201 || code == 204;
+}
+#endif
 
 void connectWifi() {
   if (WiFi.status() == WL_CONNECTED) {
@@ -83,5 +109,8 @@ void setup() {
 void loop() {
   connectWifi();
   connectMqtt();
+#ifdef WOT_TD
+  registerTd();
+#endif
   mqtt.loop();
 }

@@ -1,12 +1,18 @@
 #include <Arduino.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
+#ifdef WOT_TD
+#include <HTTPClient.h>
+#endif
 #include <Wire.h>
 
 #include "config.h"
 #include "schema.h"
 #ifdef HA_DISCOVERY
 #include "discovery.h"
+#endif
+#ifdef WOT_TD
+#include "td.h"
 #endif
 
 const uint8_t SHT31_ADDR = 0x44;
@@ -34,6 +40,26 @@ bool readSht31(float &temp, float &hum) {
   hum = 100.0f * ((b[3] << 8) | b[4]) / 65535.0f;
   return true;
 }
+
+#ifdef WOT_TD
+const unsigned long REGISTER_RETRY_MS = 10000;
+bool tdRegistered = false;
+unsigned long lastRegister = 0;
+
+void registerTd() {
+  if (tdRegistered || (lastRegister != 0 && millis() - lastRegister < REGISTER_RETRY_MS)) {
+    return;
+  }
+  lastRegister = millis();
+  HTTPClient http;
+  http.begin(String(GATEWAY_URL) + "/things/" + TD_ID);
+  http.addHeader("Content-Type", "application/td+json");
+  int code = http.PUT(TD);
+  http.end();
+  Serial.printf("td put %d\n", code);
+  tdRegistered = code == 201 || code == 204;
+}
+#endif
 
 void connectWifi() {
   if (WiFi.status() == WL_CONNECTED) {
@@ -73,6 +99,9 @@ void setup() {
 void loop() {
   connectWifi();
   connectMqtt();
+#ifdef WOT_TD
+  registerTd();
+#endif
   mqtt.loop();
 
   if (lastPublish != 0 && millis() - lastPublish < PUBLISH_INTERVAL_MS) {
