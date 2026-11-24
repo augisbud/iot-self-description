@@ -10,7 +10,7 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 |---|---|---|
 | 1 | Z (P2, P1, DP) | 2026-11-04 |
 | 2 | A, B (P2, P1, DP) | 2026-11-16 |
-| 3 | C (P2, P1, DP), TD corpus, developer cost | |
+| 3 | C (P2, P1, DP), TD corpus, developer cost | 2026-11-24 |
 
 ### P2: device integration
 
@@ -34,12 +34,12 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | B-openhab-relay | 2 | 0 | 2 | 0 | 0 | 3 | 2 |
 | B-nodered-sensor | 7 | 0 | 8 | 0 | 0 | 4 | 2 |
 | B-nodered-relay | 7 | 0 | 10 | 2 | 0 | 4 | 2 |
-| C-ha-sensor | | | | | | | |
-| C-ha-relay | | | | | | | |
-| C-openhab-sensor | | | | | | | |
-| C-openhab-relay | | | | | | | |
-| C-nodered-sensor | | | | | | | |
-| C-nodered-relay | | | | | | | |
+| C-ha-sensor | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| C-ha-relay | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| C-openhab-sensor | 2 | 0 | 4 | 0 | 0 | 4 | 2 |
+| C-openhab-relay | 2 | 0 | 3 | 0 | 0 | 3 | 2 |
+| C-nodered-sensor | 6 | 0 | 3 | 0 | 0 | 3 | 2 |
+| C-nodered-relay | 5 | 0 | 3 | 0 | 0 | 3 | 2 |
 
 ### P1: approach setup (NumActions)
 
@@ -48,7 +48,7 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | Z | 3 | 2 | 2 | 3 |
 | A | - | 1 | 4 | 4 |
 | B | - | 1 | 4 | 4 |
-| C | | | | |
+| C | 1 | 1 | 4 | 4 |
 
 ### DP (NumActions)
 
@@ -57,19 +57,19 @@ Written in batches, each committed before its runs (`protocol.md`, section 11).
 | Z | 0.63-0.75 | 0 | 0 |
 | A | 0 | 0 | 0 |
 | B | 0.67 | 0 | 0 |
-| C | | | |
+| C | 0.43 | 0.15 | 0.15 |
 
 ### TD corpus (% with no loss)
 
 | Simple-type properties | Actions with input | Events | `object` / `array` properties |
 |---|---|---|---|
-| | | | |
+| 80 | 100 | 60 | 80 |
 
 ### Developer cost
 
 | Gateway LOC | Gateway hours | Break-even N, M = 1 | M = 2 | M = 3 |
 |---|---|---|---|---|
-| | | | | |
+| 200 | 2-3 (human), 0.25 (LLM) | 30-45 (human), 4 (LLM) | 19-28, 3 | 22-33, 3 |
 
 ### Notes
 
@@ -92,6 +92,18 @@ Batch 2 (written after the Z runs and the LLM answer):
 - Functions: the firmware passes the bench check first.
 - P1: equal to the measured Z setup on each platform.
 - DP: calculated from the P2 rows, sum of both devices. `C_port` for B: 4 to openHAB, 14 to Node-RED. `C_new`: 12 on openHAB, 14 on Node-RED.
+
+Batch 3 (written after the Z, A and B runs):
+
+- `C-ha`, `C-openhab`: equal to the measured B runs. On openHAB, the failed approvals are not included, because the restart is in P1.
+- `C-nodered-sensor`: one thing node, one text node for each value, a wire to each, one Deploy. Parameters: the device in the thing node (from a list) and a title in each text node. I assume that the thing node needs no property choice and the text nodes need no field or unit.
+- `C-nodered-relay`: as the sensor, with one thing node for the state, one for the command, and one switch node between them.
+- The translator is not in P2. Its cost is in P1 (gateway) and in the developer cost.
+- P1 gateway: one `docker compose` command, if the gateway works. P1 Node-RED: the dashboard package, the broker config node, the Thingweb package, and the URL of the TD.
+- Corpus: I expect that most `object` and `array` properties contain simple types, so I give them the same value as simple types. Events: the HA `event` entity needs a list of event types, and HA cannot keep the unit or limits of the event data.
+- DP: calculated from the P2 rows, sum of both devices. `C_new` is the measured A: 7 actions on openHAB, 13 on Node-RED.
+- Gateway hours: 2-3 h for a human developer, 15 min with an LLM. The gateway is written with an LLM.
+- Break-even: in hours, smallest N at which C costs less than A. Platforms are added in the order HA, openHAB, Node-RED. A is the measured time per device (HA 4, openHAB 3.5, Node-RED 1 min). C is my estimate: HA 0, openHAB 1, Node-RED 2 min. Gateway 2-3 h (human) or 15 min (LLM).
 
 ## 2. LLM query
 
