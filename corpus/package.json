@@ -1,0 +1,7 @@
+{
+  "name": "iot-self-description-corpus",
+  "private": true,
+  "dependencies": {
+    "@thing-description-playground/core": "1.4.0"
+  }
+}
