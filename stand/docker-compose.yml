@@ -67,3 +67,17 @@ services:
       TZ: Europe/Vilnius
     depends_on:
       - mosquitto
+
+  gateway:
+    build: ../gateway
+    image: iot-self-description-gateway:local
+    profiles: ["gateway"]
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./gateway/data:/data
+    environment:
+      TZ: Europe/Vilnius
+    depends_on:
+      - mosquitto

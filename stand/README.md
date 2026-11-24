@@ -185,6 +185,8 @@ docker compose exec mosquitto mosquitto_sub -h localhost -t 'homeassistant/#' -v
 - The reset deletes the retained messages in `mosquitto/data/`. A retained HA Discovery message from an earlier run can add a device to Home Assistant with no user action.
 - The reset does not delete `zigbee2mqtt/data/`. This folder contains the Zigbee network key and the paired devices. Do not use `git clean -X` for the reset, because it also deletes this folder and the file `.env`.
 
+For the C runs, use `--profile gateway` in the same way, and add `stand/gateway/data` to the `rm -rf` line. The gateway keeps the registered TDs in this folder. After the reset, each device registers its TD again when it starts.
+
 ### Start Zigbee2MQTT
 
 On the Zigbee evening only:
@@ -195,3 +197,11 @@ On the Zigbee evening only:
 4. Start the service with `docker compose --profile zigbee up -d`.
 
 The folder `zigbee2mqtt/data/` contains the Zigbee network key. Git ignores this folder.
+
+### Start the gateway
+
+For the C runs only. The service builds from `../gateway` (see `gateway/README.md`):
+
+```sh
+docker compose --profile gateway up -d --build gateway
+```

@@ -37,10 +37,10 @@ TD 1.1, section 5.4: the default of `readOnly` and `writeOnly` is `false`. A pro
 
 | TD property | Direction | HA platform | HA options from the TD | Result |
 |---|---|---|---|---|
-| `boolean` | read | `binary_sensor` | `payload_on` `true`, `payload_off` `false` | no loss |
-| `boolean` | read and write, write | `switch` | `payload_on`, `payload_off`, `state_on`, `state_off` | no loss |
+| `boolean` | read | `binary_sensor` | `value_template` changes `true` to `ON` and `false` to `OFF` | no loss |
+| `boolean` | read and write, write | `switch` | `payload_on` `true`, `payload_off` `false`, state as for `binary_sensor` | no loss |
 | `number`, `integer` | read | `sensor` | `unit_of_measurement`, `state_class` `measurement`. `integer`: `suggested_display_precision` 0. | no loss. Partial if the TD gives a limit. |
-| `number`, `integer` | read and write, write | `number` | `min`, `max`, `step` from `multipleOf`, `unit_of_measurement`. `integer` with no `multipleOf`: `step` 1. | no loss. Partial with `exclusiveMinimum` or `exclusiveMaximum`. |
+| `number`, `integer` | read and write, write | `number` | `min`, `max`, `step` from `multipleOf`, `unit_of_measurement`, `mode` `box`. With no `multipleOf`: `step` 1 for `integer`, 0.001 for `number`. | no loss. Partial with `exclusiveMinimum`, `exclusiveMaximum`, or `multipleOf` less than 0.001. |
 | `string` with `enum` | read | `sensor`, `device_class` `enum` | `options` | no loss |
 | `string` with `enum` | read and write, write | `select` | `options` | no loss |
 | `string`, no `enum` | read | `sensor` | none | no loss. Partial if the TD gives a limit. |
@@ -54,16 +54,20 @@ TD 1.1, section 5.4: the default of `readOnly` and `writeOnly` is `false`. A pro
 
 A flat object is an `object` with `properties`, where each field is a simple type: `boolean`, `number`, `integer`, or `string` with `enum`.
 
+For each write platform, `command_template` sends the value as JSON, because the default content type of a TD form is `application/json`.
+
 If the HA platform has no state (`write` direction), the translator sets `optimistic` to `true`.
 
-If the TD has no `minimum` or no `maximum` for a `number` platform, the translator sets `min` -1e9 or `max` 1e9. The HA defaults (1 and 100) would add a limit that the TD does not give.
+If the TD has no `minimum` or no `maximum` for a `number` platform, the translator sets `min` -1e9 or `max` 1e9. The HA defaults (`min` 1, `max` 100, `step` 1) would add limits that the TD does not give. 0.001 is the smallest `step` that HA accepts.
+
+A unit on a `boolean` or `string`, and an `enum` on a `boolean`, `number` or `integer`, have no place in HA. The result is partial.
 
 ## 4. Actions
 
 | TD action | HA platform | HA options from the TD | Result |
 |---|---|---|---|
 | no `input` | `button` | `payload_press` `{}` | no loss |
-| `input` of a simple type | the write platform of that type in section 3, `optimistic` `true` | as in section 3 | as in section 3 |
+| `input` of the type `boolean`, `number`, `integer` or `string` | the write platform of that type in section 3, `optimistic` `true` | as in section 3 | as in section 3 |
 | `input` of the type `object` or `array` | none | | lost |
 | any `output` | none | | partial for an action that HA takes, else lost |
 
@@ -118,5 +122,7 @@ The prefix `saref:` is `https://w3id.org/saref#`. TD 1.1 uses SAREF in its examp
 | MQTT form, `op` `subscribeevent` | `state_topic` of the `event` |
 
 The output format is the one that Zigbee2MQTT publishes (`measurements/discovery-Z.txt`): one retained message for each entity on `homeassistant/<platform>/<thing>/<entity>/config`, with `origin.name` `iot-self-description-gateway`.
+
+A relative `href` starts from the TD `base`. The topic comes from `mqv:filter` (read) or `mqv:topic` (write), as in the W3C MQTT binding template. If the form has no such term, the topic is the path of `href`, as node-wot reads it. Our own TDs give both. If a form has no `op`, the translator uses the TD 1.1 defaults.
 
 The protocol level of `protocol.md`, section 13, is "yes" if the affordance has a form with the scheme `mqtt` or `mqtts`. If it is "no", the translator does not publish the affordance. The description level does not change.

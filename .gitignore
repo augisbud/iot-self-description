@@ -1,6 +1,7 @@
 .env
 
 stand/zigbee2mqtt/data/
+stand/gateway/data/
 
 stand/mosquitto/data/
 stand/homeassistant/config/
@@ -18,3 +19,4 @@ node_modules/
 .vscode/
 
 firmware/*/include/config.h
+__pycache__/
