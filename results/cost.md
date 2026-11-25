@@ -71,7 +71,7 @@ So K_C > K_A for each N and each M. C does not break even in lines. The cost tha
 
 ### In time
 
-H is the gateway development time in hours (translator, gateway, mapping table, specification reading). t is the time to write the TD of one device, in minutes. Nobody timed them. The author observed about 15 minutes of LLM work for the translator and the gateway. Nobody timed the specification reading and the mapping table.
+H is the gateway development time in hours (translator, gateway, mapping table, specification reading). t is the time to write the TD of one device, in minutes. Nobody timed t. The items of H are in the next table.
 
 N\* = floor((60 × H + c) / (s − t)) + 1, if s > t. Else C does not break even.
 
@@ -80,17 +80,23 @@ N\* = floor((60 × H + c) / (s − t)) + 1, if s > t. Else C does not break even
 
 | Item of H | Hours |
 |---|---|
-| Translator, gateway and the check on the Mac (LLM work, observed) | about 0.25 |
-| Reading of the TD 1.1 and HA MQTT specifications, and the mapping table | |
+| Reading of the TD 1.1 specification | 3 |
+| Reading of the HA MQTT Discovery documentation | 1 |
+| Mapping table (`gateway/mapping.md`) | 1 |
+| Translator, gateway and the check on the Mac (LLM work) | 0.25 |
+| Review and test of the gateway and the translator by the author | 0.5 to 0.75 |
+| H | 5.75 to 6 |
 
-| M | Platforms | c | s | N\* for H = 1, t = 0 | N\* for H = 2, t = 0 | N\* for H = 4, t = 0 | N\* for H = 8, t = 0 | N\* for H = 16, t = 0 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | ha | 0 | 4 | 16 | 31 | 61 | 121 | 241 |
-| 1 | openhab | 0 | 3.5 | 18 | 35 | 69 | 138 | 275 |
-| 1 | nodered | -1 | -1.5 | never | never | never | never | never |
-| 2 | ha, openhab | 0 | 7.5 | 9 | 17 | 33 | 65 | 129 |
-| 2 | ha, nodered | -1 | 2.5 | 24 | 48 | 96 | 192 | 384 |
-| 2 | openhab, nodered | -1 | 2 | 30 | 60 | 120 | 240 | 480 |
-| 3 | ha, openhab, nodered | -1 | 6 | 10 | 20 | 40 | 80 | 160 |
+The author estimated these hours after the work (2026-11-25). Nobody timed them with a clock.
 
-The H columns are examples to show the shape of the result. The real H is not known yet. With t > 0, N\* is larger.
+| M | Platforms | c | s | N\* for H = 5.75, t = 0 | N\* for H = 6, t = 0 |
+|---|---|---|---|---|---|
+| 1 | ha | 0 | 4 | 87 | 91 |
+| 1 | openhab | 0 | 3.5 | 99 | 103 |
+| 1 | nodered | -1 | -1.5 | never | never |
+| 2 | ha, openhab | 0 | 7.5 | 47 | 49 |
+| 2 | ha, nodered | -1 | 2.5 | 138 | 144 |
+| 2 | openhab, nodered | -1 | 2 | 173 | 180 |
+| 3 | ha, openhab, nodered | -1 | 6 | 58 | 60 |
+
+With t > 0, N\* is larger.

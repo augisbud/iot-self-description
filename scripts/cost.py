@@ -11,7 +11,7 @@ PLATFORMS = ["ha", "openhab", "nodered"]
 DEVICES = ["sensor", "relay"]
 FLAGS = {"A": set(), "B": {"HA_DISCOVERY"}, "C": {"WOT_TD"}}
 DESC = {"A": None, "B": "discovery.h", "C": "td.h"}
-HOURS = [1, 2, 4, 8, 16]
+HOURS = [5.75, 6]
 
 
 def code_lines(path):
@@ -85,7 +85,7 @@ def fw(dev, approach):
 
 
 def fmt(x):
-    return ("%.1f" % x).rstrip("0").rstrip(".")
+    return ("%.2f" % x).rstrip("0").rstrip(".")
 
 
 def main():
@@ -147,17 +147,23 @@ def main():
             "So K_C > K_A for each N and each M. C does not break even in lines. The cost that C removes is UI work (actions, parameters, time), not lines.", ""]
 
     out += ["### In time", "",
-            "H is the gateway development time in hours (translator, gateway, mapping table, specification reading). t is the time to write the TD of one device, in minutes. Nobody timed them. The author observed about 15 minutes of LLM work for the translator and the gateway. Nobody timed the specification reading and the mapping table.",
+            "H is the gateway development time in hours (translator, gateway, mapping table, specification reading). t is the time to write the TD of one device, in minutes. Nobody timed t. The items of H are in the next table.",
             "",
             "N\\* = floor((60 × H + c) / (s − t)) + 1, if s > t. Else C does not break even.",
             "",
             "- c = P1-C-gateway + Σ P1_C − Σ P1_A (minutes)",
             "- s = Σ (P2_A − P2_C) for each device (minutes saved for each device)",
             ""]
-    head = "| M | Platforms | c | s | " + " | ".join("N\\* for H = %d, t = 0" % h for h in HOURS) + " |"
+    head = "| M | Platforms | c | s | " + " | ".join("N\\* for H = %s, t = 0" % fmt(h) for h in HOURS) + " |"
     out += ["| Item of H | Hours |", "|---|---|",
-            "| Translator, gateway and the check on the Mac (LLM work, observed) | about 0.25 |",
-            "| Reading of the TD 1.1 and HA MQTT specifications, and the mapping table | |",
+            "| Reading of the TD 1.1 specification | 3 |",
+            "| Reading of the HA MQTT Discovery documentation | 1 |",
+            "| Mapping table (`gateway/mapping.md`) | 1 |",
+            "| Translator, gateway and the check on the Mac (LLM work) | 0.25 |",
+            "| Review and test of the gateway and the translator by the author | 0.5 to 0.75 |",
+            "| H | 5.75 to 6 |",
+            "",
+            "The author estimated these hours after the work (2026-11-25). Nobody timed them with a clock.",
             ""]
     out += [head, "|" + "---|" * (4 + len(HOURS))]
     for m in (1, 2, 3):
@@ -171,7 +177,7 @@ def main():
                 else:
                     cells.append(str(max(1, math.floor((60 * h + c) / s) + 1)))
             out.append("| %d | %s | %s | %s | %s |" % (m, ", ".join(s_), fmt(c), fmt(s), " | ".join(cells)))
-    out += ["", "The H columns are examples to show the shape of the result. The real H is not known yet. With t > 0, N\\* is larger."]
+    out += ["", "With t > 0, N\\* is larger."]
 
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "cost.md").write_text("\n".join(out) + "\n", encoding="utf-8")
