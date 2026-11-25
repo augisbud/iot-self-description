@@ -1,0 +1,265 @@
+td,affordance,result,reason
+data/input_2018/TD/intel-ocf/TDs/Intel-OCF-button1touch.jsonld,properties/status,partial,"other object read (string field with no enum, so not flat) → partial"
+data/input_2018/TD/intel-ocf/TDs/Intel-OCF-button2touch.jsonld,properties/status,partial,"other object read (string field with no enum, so not flat) → partial"
+data/input_2018/TD/intel-ocf/TDs/Intel-OCF-led2relay.jsonld,properties/status,lost,object with no readOnly = read and write → lost
+data/input_2018/TD/intel-ocf/TDs/Intel-OCF-led2relay.jsonld,actions/on,no loss,"AMBIGUOUS: data schema on the action itself, not under input; read as no input → button → no loss"
+data/input_2018/TD/intel-ocf/TDs/Intel-OCF-led2relay.jsonld,actions/off,no loss,"AMBIGUOUS: data schema on the action itself, not under input; read as no input → button → no loss"
+data/input_2018/TD/intel-ocf/TDs/Intel-OCF-temperature2.jsonld,properties/temperature,partial,"other object read (string field with no enum, so not flat) → partial"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/UV,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Temperature,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/rssi,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/BatteryIllumination,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Category,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Humidity,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Battery,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/CO2,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Model,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Illumination,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/BatteryState,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/Pressure,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/Fujitsu-AgriDevice.json,properties/OUICode,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/FF,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/SetList,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/ProductCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/ManufactureDate,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/IlluminancePercentage,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read and write string with no enum → text → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/CheckIPStatus,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/SpecVersionInfoCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/GetList,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/DeviceConnectStatus,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/MakerCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/FaultStatus,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/DeviceRunningStatus,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/OperationStatus,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read and write string with no enum → text → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/NotifyList,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-LEDLight.json,properties/PlaceOfBusinessCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/FF,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SetList,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/ManufactureDate,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/PresentDate,no loss,read and write string with no enum → text → no loss
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SpecVersionInfoCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/GetList,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterD3,no loss,"read number, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterD4,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read number, no limit → no loss (as enum it would be partial)"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/MakerCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterD5,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/DeviceRunningStatus,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterD6,no loss,read and write string with no enum → text → no loss
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SplitPhase,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterD7,no loss,"read number, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/OperationStatus,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/ManufacturerErrorCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/PresentTime,no loss,read and write string with no enum → text → no loss
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/PowerClassification,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read and write string with no enum → text → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/ProductCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/F0,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/CheckIPStatus,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/OurClassification,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read and write string with no enum → text → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/DeviceConnectStatus,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE2,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE3,no loss,"read number, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE4,lost,no type → lost
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE5,no loss,"read and write number, no limits → number → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/FaultStatus,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE8,no loss,"read number, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE9,no loss,"read number, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/NotifyList,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/PlaceOfBusinessCode,no loss,"read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE0,no loss,"read number, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/Fujitsu/fujitsu-ECHONET-Lite-devices/Fujitsu-PowerMeter.json,properties/SmartElectricEnergyMeterE1,no loss,"AMBIGUOUS: 'enums' is not a TD term, so ignored; read string, no limit → no loss"
+data/input_2018/testing/tests/2019-05/inputs/SmartThings/st-impl-node-red/td-motion-event.json,properties/MotionState,partial,array read → partial
+data/input_2018/testing/tests/2019-05/inputs/SmartThings/st-impl-node-red/td-motion-event.json,events/MotionEvent,no loss,AMBIGUOUS: event data array with const nested in items; const is not unit/limit/enum → no loss
+data/input_2018/testing/tests/2019-05/inputs/TUM/tum-PhilipsHUE/tum-daylightSensorTD.json,properties/sensorInformation,lost,object with no readOnly = read and write (not flat) → lost
+data/input_2021/TD/TDs/AllOrgs/echonet-bridge/echonet-illuminancesensor.td.jsonld,properties/faultStatus,no loss,read boolean → binary_sensor → no loss
+data/input_2021/TD/TDs/AllOrgs/echonet-bridge/echonet-illuminancesensor.td.jsonld,properties/installationLocation,no loss,read and write string with no enum → text → no loss
+data/input_2021/TD/TDs/AllOrgs/echonet-bridge/echonet-illuminancesensor.td.jsonld,properties/manufacturer,partial,"other object read (string field with no enum, so not flat) → partial"
+data/input_2021/TD/TDs/AllOrgs/echonet-bridge/echonet-illuminancesensor.td.jsonld,properties/operationStatus,no loss,read and write boolean → switch → no loss
+data/input_2021/TD/TDs/AllOrgs/echonet-bridge/echonet-illuminancesensor.td.jsonld,properties/protocol,partial,"other object read (string field with no enum, so not flat) → partial"
+data/input_2021/TD/TDs/AllOrgs/echonet-bridge/echonet-illuminancesensor.td.jsonld,properties/value,partial,read number with minimum/maximum → partial
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,properties/allAvailableResources,partial,"flat object, worst field partial (read integer with limits)"
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,properties/availableResourceLevel,no loss,"AMBIGUOUS: uriVariables (with enum) not covered by mapping; read and write number, no limits → no loss"
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,properties/possibleDrinks,partial,array read → partial
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,properties/servedCounter,no loss,read and write integer with minimum only → number min → no loss
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,properties/maintenanceNeeded,no loss,read and write boolean → switch → no loss
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,properties/schedules,partial,array read → partial
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,actions/makeDrink,partial,"AMBIGUOUS: uriVariables not covered, read as no input; button with output → partial"
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,actions/setSchedule,lost,action input object → lost
+data/input_2021/TD/TDs/AllOrgs/eclipse-nodewot/siemens-smart-coffee-machine-td.jsonld,events/outOfResource,no loss,"event data string, no unit/limit/enum → no loss"
+data/input_2021/TD/TDs/AllOrgs/unibo-farm/unibo-farm-Sprinkler2.td.jsonld,properties/status,no loss,read string with enum → sensor enum → no loss
+data/input_2021/TD/TDs/AllOrgs/unibo-farm/unibo-farm-Sprinkler2.td.jsonld,actions/startSprinkler,lost,action input object → lost
+data/input_2021/TD/TDs/AllOrgs/unibo-farm/unibo-farm-Sprinkler2.td.jsonld,actions/stopSprinkler,no loss,action with no input → button → no loss
+data/input_2021/TD/TMs/Siemens/MyLight-Extends-LwM2M.td.jsonld,properties/On_Off,no loss,read and write boolean → switch → no loss
+data/input_2021/TD/TMs/Siemens/MyLight-Extends-LwM2M.td.jsonld,properties/Status,no loss,read and write string with enum → select → no loss
+data/input_2022/TD/Ditto/TDs/ditto_floor-lamp-1.td.jsonld,properties/manufacturer,no loss,"read string, no limit → no loss"
+data/input_2022/TD/Ditto/TDs/ditto_floor-lamp-1.td.jsonld,properties/serialNo,no loss,"read string, no limit → no loss"
+data/input_2022/TD/Ditto/TDs/ditto_floor-lamp-1.td.jsonld,actions/switch-all-spots,no loss,"AMBIGUOUS: type on the action itself, not under input; read as no input → button → no loss"
+data/input_2022/TD/Ditto/TDs/ditto_floor-lamp-1.td.jsonld,actions/switch-all-spots-on-for-duration,no loss,"action input integer, no limits → number write → no loss (unit copied)"
+data/input_2022/TD/Older/huawei-meta-interactions/TDs/huawei-meta-interactions-proxy.td.jsonld,properties/one,no loss,read and write string with no enum → text → no loss
+data/input_2022/TD/Older/huawei-meta-interactions/TDs/huawei-meta-interactions-proxy.td.jsonld,properties/other,no loss,read and write string with no enum → text → no loss
+data/input_2022/TD/Older/huawei-meta-interactions/TDs/huawei-meta-interactions-proxy.td.jsonld,properties/unsecure,no loss,"read string, no limit → no loss"
+data/input_2022/TD/Older/huawei-meta-interactions/TDs/huawei-meta-interactions-proxy.td.jsonld,properties/secure,no loss,"read string, no limit → no loss"
+data/input_2022/TD/WebThings/TDs/temperature-sensor.td.jsonld,properties/temperature,partial,read number with minimum/maximum → partial
+data/input_2022/TD/wot-rust/TDs/on-off-switch-fade.td.jsonld,properties/on,no loss,read and write boolean → switch → no loss
+data/input_2022/TD/wot-rust/TDs/on-off-switch-fade.td.jsonld,actions/fade,lost,action input object → lost
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/Accel,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/Light,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/Proximity,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/Pir,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/Temperature,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/Humidity,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/Fujitsu/fujitsu-sensor.jsonld,properties/AirPressure,no loss,"flat object read, all number fields no limit → no loss"
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,properties/state,no loss,read string with enum → sensor enum → no loss
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,properties/waterStatus,partial,read integer with minimum/maximum → partial
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,properties/coffeeStatus,partial,read integer with minimum/maximum → partial
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,properties/binStatus,partial,read integer with minimum/maximum → partial
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,actions/brew,no loss,action input string with enum → select → no loss
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,actions/abort,no loss,action with no input → button → no loss
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,actions/shutdown,no loss,action with no input → button → no loss
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,events/maintenance,no loss,"event data string, no unit/limit/enum → no loss"
+events/2020.06.Online/TDs/TUM/CoAP_CoffeeMachine_16.jsonld,events/error,no loss,"event data string, no unit/limit/enum → no loss"
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,properties/state,no loss,read string with enum → sensor enum → no loss
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,properties/waterStatus,partial,read integer with minimum/maximum → partial
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,properties/coffeeStatus,partial,read integer with minimum/maximum → partial
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,properties/binStatus,partial,read integer with minimum/maximum → partial
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,actions/brew,no loss,action input string with enum → select → no loss
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,actions/abort,no loss,action with no input → button → no loss
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,actions/shutdown,no loss,action with no input → button → no loss
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,events/maintenance,no loss,"event data string, no unit/limit/enum → no loss"
+events/2020.06.Online/TDs/TUM/HTTP_CoffeeMachine_1.jsonld,events/error,no loss,"event data string, no unit/limit/enum → no loss"
+events/2020.09.Online/TDs/UNIBO/gateway_control.td.jsonld,properties/MeasureSensors,partial,array read → partial
+events/2020.09.Online/TDs/UNIBO/gateway_control.td.jsonld,properties/ControlSensors,partial,array read → partial
+events/2024.11.Munich/TDs/ECHONET/4humanDetectionSensor.td.jsonld,properties/detection,no loss,read boolean → binary_sensor → no loss
+events/2024.11.Munich/TDs/ECHONET/4humanDetectionSensor.td.jsonld,properties/faultStatus,no loss,read boolean → binary_sensor → no loss
+events/2024.11.Munich/TDs/ECHONET/4humanDetectionSensor.td.jsonld,properties/installationLocation,no loss,read and write string with no enum → text → no loss
+events/2024.11.Munich/TDs/ECHONET/4humanDetectionSensor.td.jsonld,properties/manufacturer,partial,"other object read (string field with no enum, so not flat) → partial"
+events/2024.11.Munich/TDs/ECHONET/4humanDetectionSensor.td.jsonld,properties/operationStatus,no loss,read and write boolean → switch → no loss
+events/2024.11.Munich/TDs/ECHONET/4humanDetectionSensor.td.jsonld,properties/protocol,partial,"other object read (string field with no enum, so not flat) → partial"
+events/2024.11.Munich/TDs/chrpaul.de/reveal.js.td.jsonld,properties/indexh,no loss,read and write integer with minimum only → number min → no loss
+events/2024.11.Munich/TDs/chrpaul.de/reveal.js.td.jsonld,properties/indexv,no loss,read and write integer with minimum only → number min → no loss
+events/2024.11.Munich/TDs/chrpaul.de/reveal.js.td.jsonld,properties/indexf,no loss,read and write integer with minimum only → number min → no loss
+events/2024.11.Munich/TDs/chrpaul.de/reveal.js.td.jsonld,properties/paused,no loss,read and write boolean → switch → no loss
+events/2024.11.Munich/TDs/chrpaul.de/reveal.js.td.jsonld,properties/overview,no loss,read and write boolean → switch → no loss
+events/2024.11.Munich/TDs/chrpaul.de/reveal.js.td.jsonld,properties/darkMode,no loss,read and write boolean → switch → no loss
+events/2024.11.Munich/TDs/thingweb-nodewot/TapSwitch-Archeion.json,properties/count,no loss,"read integer, no limit → no loss"
+events/2024.11.Munich/TDs/thingweb-nodewot/TapSwitch-Archeion.json,properties/timestamps,partial,array read → partial
+events/2024.11.Munich/TDs/thingweb-nodewot/TapSwitch-Archeion.json,events/tapDetected,no loss,event with no data → no loss
+events/2024.11.Munich/TDs/thingweb-nodewot/TiltSwitch-Archeion.json,properties/count,no loss,"read integer, no limit → no loss"
+events/2024.11.Munich/TDs/thingweb-nodewot/TiltSwitch-Archeion.json,properties/timestamps,partial,array read → partial
+events/2024.11.Munich/TDs/thingweb-nodewot/TiltSwitch-Archeion.json,events/tiltDetected,no loss,event with no data → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BoilerPressureSteam,no loss,"read number, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BoilerPressureWater,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BoilerTempWater,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:CurrentState,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:SystemClean,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:TotalMix,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BoilerTempSteam,no loss,"read number, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:CoffeeBeanLevel,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:WaterTankLevel,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:MilkTankLevel,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:ServedCoffeeCount,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:HeaterStatus,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:PumpStatus,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:ValveStatus,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:GrinderStatus,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/17:GrindingDuration,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BeverageSize,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BeverageSML,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:CoffeeType,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:Container,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:FoamAmount,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:GroundsAmount,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:GroundsWater,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:MilkAmount,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:PowderAmount,no loss,"read and write number, no limits → number → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:RcpType,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:BatchId,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:OrderId,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:SystemTime,no loss,read and write string with no enum → text → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:DeviceClass,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/7:DeviceLocationName,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ActiveState,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/CurrentState,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/HighHighLimit,no loss,"read number, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/HighLimit,no loss,"read number, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/LowLimit,no loss,"read number, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/LowLowLimit,no loss,"read number, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/EnabledState,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/InputNode,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/SuppressedOrShelved,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/AckedState,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ConditionClassId,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ConditionClassName,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ConditionName,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/BranchId,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/Retain,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/Quality,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/LastSeverity,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/Comment,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ClientUserId,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/EventId,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/EventType,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/SourceNode,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/SourceName,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/Time,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ReceiveTime,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/Message,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/Severity,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/ConfirmedState,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:Manufacturer,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:Model,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:HardwareRevision,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:SoftwareRevision,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:DeviceRevision,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:DeviceManual,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:SerialNumber,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:RevisionCounter,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/2:DeviceHealth,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,properties/NormalState,no loss,"read string, no limit → no loss"
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/17:Start,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/17:Stop,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/17:MakeCoffee,lost,action input object → lost
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/17:Cancel,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/17:FillTank,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/17:FillCoffeeBean,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/Acknowledge,lost,action input object → lost
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/Disable,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/Enable,no loss,action with no input → button → no loss
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/AddComment,lost,action input object → lost
+events/2025.11.Kobe/TD/OPC UA/1:CoffeeMachineA_OptionI.td.json,actions/Confirm,lost,action input object → lost
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/occupied,no loss,"event data boolean, no unit/limit/enum → no loss"
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/sensorTemperature,partial,event data number with unit and limits → partial
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/relativeHumidity,partial,event data number with unit and limits → partial
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/batteryVoltage,partial,event data number with unit and limits → partial
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/lux,partial,event data number with unit and limits → partial
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/luxStatus,no loss,"event data boolean, no unit/limit/enum → no loss"
+events/2026.10.Dublin/TDs/Siemens/mclimate-lw-pir-mini-01-bi.td.json,events/pirTriggerCount,partial,event data integer with minimum → partial
+events/2026.10.Dublin/TDs/Thingweb/http-flask-calculator.td.json,properties/lastChange,no loss,"read string, no limit → no loss"
+events/2026.10.Dublin/TDs/Thingweb/http-flask-calculator.td.json,properties/result,no loss,"read number, no limit → no loss"
+events/2026.10.Dublin/TDs/Thingweb/http-flask-calculator.td.json,actions/add,partial,action input number with output → partial
+events/2026.10.Dublin/TDs/Thingweb/http-flask-calculator.td.json,actions/subtract,partial,action input number with output → partial
+events/2026.10.Dublin/TDs/Thingweb/http-flask-calculator.td.json,events/update,no loss,"event data string, no unit/limit/enum → no loss"
+events/2026.10.Dublin/TDs/Thingweb/mqtt-calculator.td.json,properties/result,no loss,"read number, no limit → no loss"
+events/2026.10.Dublin/TDs/Thingweb/mqtt-calculator.td.json,properties/lastChange,no loss,"read string, no limit → no loss"
+events/2026.10.Dublin/TDs/Thingweb/mqtt-calculator.td.json,actions/add,partial,action input number with output → partial
+events/2026.10.Dublin/TDs/Thingweb/mqtt-calculator.td.json,actions/subtract,partial,action input number with output → partial
+events/2026.10.Dublin/TDs/Thingweb/mqtt-calculator.td.json,events/update,no loss,"event data string, no unit/limit/enum → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/displayRotation,partial,enum on integer has no place in HA → partial
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/pixels,lost,array read and write → lost
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/lowLight,no loss,read and write boolean → switch → no loss
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/humidity,no loss,"read number, no limit → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/temperature,no loss,"read number, no limit → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/pressure,no loss,"read number, no limit → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/gyro,no loss,"flat object read, all number fields no limit → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/accel,no loss,"flat object read, all number fields no limit → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/compass,no loss,"flat object read, all number fields no limit → no loss"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,properties/eventHistory,partial,array read → partial
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/flipH,no loss,action with no input → button → no loss
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/flipV,no loss,action with no input → button → no loss
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/showMessage,lost,action input object → lost
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/showLetter,lost,action input object → lost
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/flashMessage,lost,action input object → lost
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/setPixel,lost,action input object → lost
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,actions/clear,no loss,action with no input → button → no loss
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,events/joystickPress,no loss,"AMBIGUOUS: enum schema on the event itself, not under data; no data (or string enum) → no loss either way"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,events/joystickRelease,no loss,"AMBIGUOUS: enum schema on the event itself, not under data; no data (or string enum) → no loss either way"
+events/plugfest/2019-tpac-fukuoka/TDs/TUM/SenseHAT.json,events/joystickHold,no loss,"AMBIGUOUS: enum schema on the event itself, not under data; no data (or string enum) → no loss either way"

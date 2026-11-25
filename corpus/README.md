@@ -35,4 +35,18 @@ python3 run.py ../wot-testing
 - `results/summary.md`: counts for each exclusion cause and for each affordance group
 - `results/tds.csv`: each candidate TD and its status
 - `results/affordances.csv`: each affordance of the included TDs, with its group, result, missing aspects and MQTT form
-- `results/sample.csv`: the affordances of the 30 sample TDs. The `manual` column is the manual result.
+- `results/sample.csv`: the affordances of the 30 sample TDs. The `manual` and `note` columns are empty. The check uses `results/rater.csv`.
+- `results/rater.csv`: the result of the blind rater for each sample affordance, with the rule that decided it
+- `results/check.md`: the agreement of the translator and the rater, from `check.py`
+
+## Check
+
+A second rater classified the 264 affordances of the sample (2026-11-25). The rater was an LLM agent (Claude Opus 5.5) with no access to the translator, its results or the measurements. It got only `gateway/mapping.md`, the 30 TD files and the sample with no `group` and no `translator` column. It classified each affordance by hand from the TD and the mapping table, and gave the rule that decided the result. It marked a case "AMBIGUOUS" if the table did not settle it.
+
+```sh
+python3 check.py
+```
+
+Result: the rater and the translator agree on 263 of 264 affordances (Cohen's kappa 0.991). See `results/check.md`.
+
+We did not change the translator after the check.
