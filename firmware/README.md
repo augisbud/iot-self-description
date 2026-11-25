@@ -74,3 +74,7 @@ The serial monitor shows each payload that the device publishes. We compare thes
 - **Relay:** starts with the relay off. It publishes its state to `esp32/relay` after each MQTT connection and after each valid command. It ignores a command that is not `{"state": "ON"}` or `{"state": "OFF"}`.
 
 Before a session with approach A, make sure that the broker has no retained discovery messages from approach B. The stand reset deletes them (`stand/README.md`).
+
+## TD check
+
+On 2026-11-25 we checked the TDs of `include/td.h` with the corpus validator, `@thing-description-playground/core` 1.4.0 (`corpus/validate.js`). We expanded the macros with `config.example.h` and `schema.h`. Both TDs pass the JSON check and the JSON Schema check. With all checks on, the JSON-LD check also passes. The defaults check gives a warning, because the TDs do not give the default values of TD 1.1.
