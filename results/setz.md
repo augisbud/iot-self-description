@@ -2,14 +2,18 @@
 
 [22], criterion C3.2, counts the steps to set up the system and to add one MQTT sensor. We compare it with P0 + P1 + P2 of approach A for the sensor (`protocol.md`, section 15, 2026-11-12). [22] defines a step as a significant step of the process, not a click. Our unit is the action of [20].
 
-The [22] values are in a figure. The author copies them by hand.
+The [22] values are in an image of the table, page 167343. We copied them from a render of the page (2026-11-25). The text of [22] gives the same minimum (3, Domoticz) and maximum (11, ioBroker).
 
 | Platform | [22] Table 10, steps | P0 | P1-A | A sensor P2 | Our sum | Difference |
 |---|---|---|---|---|---|---|
-| HA | | 2 | 1 | 8 | 11 | |
-| openHAB | | 1 | 3 | 4 | 8 | |
+| HA | 5 | 2 | 1 | 8 | 11 | +6 |
+| openHAB | 8 | 1 | 3 | 4 | 8 | 0 |
 
 `NumActions` with no corrections. With corrections, A-ha-sensor has 23 actions.
+
+[22] has no value for Node-RED. Domoticz (3) and ioBroker (11) are not in our stand.
+
+On openHAB, our sum is equal to [22]. On HA, our sum is 6 actions more. Our HA sensor has two values. The UI method needs three dialog steps for each value (entity, sensor details, MQTT settings), so the second value adds 3 actions. Also, P0 of HA has 2 actions (the user account and the location).
 
 Differences of method:
 
