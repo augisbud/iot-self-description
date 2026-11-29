@@ -79,6 +79,8 @@ The first sentence of H2 is partly supported: DP is high only where the platform
 
 The blind check of the sample agrees with the translator on 263 of 264 affordances (`corpus/results/check.md`).
 
+The check found five cases that the mapping table does not settle (`gateway/mapping.md`, section 9). With the other reading of each case, the simple-type share is 83.4 % to 85.1 %, so the first part stays false. If plain `string` fields are allowed in a flat object, the second group in total is 53.8 %, and the second part is false too (`corpus/results/sensitivity.md`).
+
 ## RQ4: developer cost
 
 No hypothesis. See `results/cost.md`. Gateway: 449 lines, 5.75 to 6 hours (estimated). C does not break even in lines. In time, N\* is 58 to 60 for the three platforms, and 47 to 49 for HA and openHAB.
