@@ -1,3 +1,3 @@
 function,status,note
-F3,works,"HA created the entity with no action. Shown on the Devices view of the default dashboard. The card showed two buttons (on, off) and no state until the first command, because the relay state message is not retained and HA started after the relay. After the first command the card showed a toggle with the state."
+F3,works,"HA created the entity with no action. Shown on the Devices view of the default dashboard. The card showed two buttons (on, off) and no state until the first command, because the relay state message is not retained and HA started after the relay. After the first command the card showed a toggle with the state. Objects with no action: the HA device ESP32 Relay with the entity of F3 and F4 (`measurements/discovery-B.txt`). No other entities."
 F4,works,"Dashboard switch ON and OFF three times at 21:51. The toggle followed each command. The user heard the relay click on and off."

@@ -1,3 +1,3 @@
 function,status,note
-F1,works,"Equipment tab of Overview after a page reload at 21:24. Value 22 °C. openHAB offered °C, and the user did not change the unit. The serial monitor showed 22.7 at 21:25. Both points have the label MQTT Sensor."
+F1,works,"Equipment tab of Overview after a page reload at 21:24. Value 22 °C. openHAB offered °C, and the user did not change the unit. The serial monitor showed 22.7 at 21:25. Both points have the label MQTT Sensor. Objects with no action: the two channels of the thing, from the two discovery messages."
 F2,works,"Equipment tab of Overview after a page reload at 21:24. Value 37 %. The serial monitor showed 37.3 at 21:25. Both points have the label MQTT Sensor."

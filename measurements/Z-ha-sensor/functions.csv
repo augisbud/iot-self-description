@@ -1,3 +1,3 @@
 function,status,note
-F1,works,"pilot. HA created the entity with no action. Shown on the Devices view of the default dashboard. HA 23.0 C, Zigbee2MQTT 23 C."
+F1,works,"pilot. HA created the entity with no action. Shown on the Devices view of the default dashboard. HA 23.0 C, Zigbee2MQTT 23 C. Objects with no action: the HA device of the sensor with the entities of F1 and F2, and the entities battery, link quality, temperature calibration, humidity calibration and temperature unit, from the Zigbee2MQTT discovery messages (`measurements/discovery-Z.txt`). The bridge device of Zigbee2MQTT is from P1."
 F2,works,"pilot. HA created the entity with no action. Shown on the Devices view of the default dashboard. HA 42 %, Zigbee2MQTT 42 %."

@@ -1,3 +1,3 @@
 function,status,note
-F1,works,"Text node on the dashboard. Value 23.9 with no unit. The user compared it with Zigbee2MQTT: same value."
+F1,works,"Text node on the dashboard. Value 23.9 with no unit. The user compared it with Zigbee2MQTT: same value. Objects with no action: Node-RED made the dashboard base, page and group with the first dashboard node."
 F2,works,"Text node on the dashboard. Value 99 after a breath on the sensor. No unit. The user compared it with Zigbee2MQTT: same value."

@@ -1,3 +1,3 @@
 function,status,note
-F3,works,"Equipment tab of Overview after a page reload. Shows ? until the first state message. Same state as Zigbee2MQTT."
+F3,works,"Equipment tab of Overview after a page reload. Shows ? until the first state message. Same state as Zigbee2MQTT. Objects with no action: the channels of the thing, from the discovery messages of the device (identify, power-on behavior, link quality, child lock, LED enable and update, and the switch). The recording is not checked for the channel list."
 F4,works,"Switch on the Equipment tab changed the plug LED, ON and OFF. Same state in Zigbee2MQTT."

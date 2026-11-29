@@ -1,3 +1,3 @@
 function,status,note
-F3,works,"Text node State on the dashboard changed with the plug."
+F3,works,"Text node State on the dashboard changed with the plug. Objects with no action: none. The dashboard base, page and group are from the sensor run."
 F4,works,"Dashboard switch Plug changed the plug LED, ON and OFF. Same state in Zigbee2MQTT."

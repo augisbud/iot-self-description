@@ -1,3 +1,3 @@
 function,status,note
-F3,works,"Devices view of the default dashboard at 22:42. The card ESP32 Relay shows the switch Relay with its state. The entity is not optimistic, so the toggle shows the state that the relay published."
+F3,works,"Devices view of the default dashboard at 22:42. The card ESP32 Relay shows the switch Relay with its state. The entity is not optimistic, so the toggle shows the state that the relay published. Objects with no action: none. The user made the device and the entity."
 F4,works,"Dashboard switch ON and OFF at 22:42. The toggle followed each command. The user heard the relay click on and off."

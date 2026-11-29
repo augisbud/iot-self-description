@@ -1,3 +1,3 @@
 function,status,note
-F3,works,"Equipment tab of Overview. The card Switch shows the point Switch with its state."
+F3,works,"Equipment tab of Overview. The card Switch shows the point Switch with its state. Objects with no action: none."
 F4,works,"After the correction of step 6, the switch on the Equipment tab changed the relay, ON and OFF at 22:36. Before it, openHAB sent plain ON and OFF to esp32/relay/set and the relay did not react. The recording does not show the last channel form; the user confirmed that the value is in Outgoing Value Format. The user heard the relay click."
