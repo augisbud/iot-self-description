@@ -58,6 +58,6 @@ Changed layers ([3], plan section 3.3): to add a platform, each approach changes
 
 | Criterion | Status |
 |---|---|
-| Link properties (range, energy, hub) | From datasheets and literature. Not filled yet. |
+| Link properties (range, energy, hub) | From datasheets and documentation, not measured: `results/context.md`. |
 | Resources on the Pi (RAM, CPU) | Platinum tier. Not measured. |
 

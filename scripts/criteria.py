@@ -78,7 +78,7 @@ def main():
 
     out += ["## Developer cost (RQ4)", "", "`results/cost.md`: lines for each layer, gateway 449 lines and 5.75 to 6 hours (estimated), break-even N\\*.", ""]
     out += ["## Context", "", "| Criterion | Status |", "|---|---|",
-            "| Link properties (range, energy, hub) | From datasheets and literature. Not filled yet. |",
+            "| Link properties (range, energy, hub) | From datasheets and documentation, not measured: `results/context.md`. |",
             "| Resources on the Pi (RAM, CPU) | Platinum tier. Not measured. |", ""]
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "criteria.md").write_text("\n".join(out) + "\n", encoding="utf-8")
