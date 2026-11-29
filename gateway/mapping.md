@@ -126,3 +126,17 @@ The output format is the one that Zigbee2MQTT publishes (`measurements/discovery
 A relative `href` starts from the TD `base`. The topic comes from `mqv:filter` (read) or `mqv:topic` (write), as in the W3C MQTT binding template. If the form has no such term, the topic is the path of `href`, as node-wot reads it. Our own TDs give both. If a form has no `op`, the translator uses the TD 1.1 defaults.
 
 The protocol level of `protocol.md`, section 13, is "yes" if the affordance has a form with the scheme `mqtt` or `mqtts`. If it is "no", the translator does not publish the affordance. The description level does not change.
+
+## 9. Cases that the table does not settle
+
+We added this section after the corpus run (2026-11-29, `protocol.md`, section 15). The blind check of the sample found five cases that sections 1 to 8 do not settle (`corpus/results/check.md`). The translator reads them as this table shows. The blind rater read them the same way. We did not change the translator.
+
+| Case | Example in the corpus | Reading of the translator | Other reading |
+|---|---|---|---|
+| 1. The term `enums` | Fujitsu ECHONET Lite TDs | `enums` is not a TD 1.1 term, so the translator ignores it. | `enums` is `enum`. |
+| 2. A data schema on the action or event, not in `input` or `data` | Intel-OCF `on` and `off`, TUM SenseHAT joystick events | The action has no input, and the event has no data. | The schema terms of the affordance are its `input` or `data`. |
+| 3. `uriVariables` | Siemens coffee machine `makeDrink` | The translator ignores `uriVariables`. | HA cannot express `uriVariables`, so the result is partial. |
+| 4. `readOnly` only on nested fields | TUM daylight sensor `sensorInformation` | Only the top-level direction counts. | If a field is read-only, the object is read-only. |
+| 5. A plain `string` field in an object | objects with an `id` field | Only a `string` with `enum` is a simple field, so the object is not flat. | A plain `string` field is a simple field. |
+
+`corpus/results/sensitivity.md` gives the H3 values for each other reading. In each reading, the simple-type share stays below 90 %. Reading 5 moves the second group in total from 45.1 % to 53.8 %.

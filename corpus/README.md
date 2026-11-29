@@ -38,6 +38,7 @@ python3 run.py ../wot-testing
 - `results/sample.csv`: the affordances of the 30 sample TDs. The `manual` and `note` columns are empty. The check uses `results/rater.csv`.
 - `results/rater.csv`: the result of the blind rater for each sample affordance, with the rule that decided it
 - `results/check.md`: the agreement of the translator and the rater, from `check.py`
+- `results/sensitivity.md`: the H3 values with the other reading of each case in `gateway/mapping.md`, section 9, from `sensitivity.py`
 
 ## Check
 
@@ -50,3 +51,11 @@ python3 check.py
 Result: the rater and the translator agree on 263 of 264 affordances (Cohen's kappa 0.991). See `results/check.md`.
 
 We did not change the translator after the check.
+
+## Sensitivity
+
+The check found five cases that the mapping table does not settle (`gateway/mapping.md`, section 9). `sensitivity.py` translates the included TDs again with the other reading of each case, one at a time and then all five. It stops if the base run is not equal to `results/affordances.csv`.
+
+```sh
+python3 sensitivity.py ../wot-testing
+```
