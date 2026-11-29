@@ -147,7 +147,7 @@ def main():
             "So K_C > K_A for each N and each M. C does not break even in lines. The cost that C removes is UI work (actions, parameters, time), not lines.", ""]
 
     out += ["### In time", "",
-            "H is the gateway development time in hours (translator, gateway, mapping table, specification reading). t is the time to write the TD of one device, in minutes. Nobody timed t. The items of H are in the next table.",
+            "H is the gateway development time in hours (translator, gateway, mapping table, specification reading). t is the time to write the TD of one device, in minutes. The items of H are in the next table.",
             "",
             "N\\* = floor((60 × H + c) / (s − t)) + 1, if s > t. Else C does not break even.",
             "",
@@ -159,11 +159,13 @@ def main():
             "| Reading of the TD 1.1 specification | 3 |",
             "| Reading of the HA MQTT Discovery documentation | 1 |",
             "| Mapping table (`gateway/mapping.md`) | 1 |",
-            "| Translator, gateway and the check on the Mac (LLM work) | 0.25 |",
+            "| Translator, gateway, the two `td.h` files and the check on the Mac (LLM work) | 0.25 |",
             "| Review and test of the gateway and the translator by the author | 0.5 to 0.75 |",
             "| H | 5.75 to 6 |",
             "",
             "The author estimated these hours after the work (2026-11-25). Nobody timed them with a clock.",
+            "",
+            "The LLM wrote the TDs of our two devices in the same 15 minutes as the gateway. Thus H includes them, and the table uses t = 0. For a new device, t is not measured. With t > 0, N\\* is larger.",
             ""]
     out += [head, "|" + "---|" * (4 + len(HOURS))]
     for m in (1, 2, 3):
@@ -177,7 +179,6 @@ def main():
                 else:
                     cells.append(str(max(1, math.floor((60 * h + c) / s) + 1)))
             out.append("| %d | %s | %s | %s | %s |" % (m, ", ".join(s_), fmt(c), fmt(s), " | ".join(cells)))
-    out += ["", "With t > 0, N\\* is larger."]
 
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "cost.md").write_text("\n".join(out) + "\n", encoding="utf-8")
