@@ -30,22 +30,26 @@ The Zigbee sensor runs on a battery. Zigbee2MQTT says that end devices "may also
 
 ## Resources on the Pi
 
-Measured on 2026-11-29, 19:15 to 19:19, five samples 1 minute apart. The stand had the gateway and no Zigbee2MQTT. The CC2531 was not connected. Both ESP32 boards were on. The containers ran since the C runs (about 5 days), and we did not reset the stand. The platforms were idle.
+We measured two runs, each with five samples 1 minute apart. The platforms were idle. The containers of the platforms, Mosquitto and the gateway ran since the C runs, and we did not reset the stand. Both ESP32 boards were on in both runs.
 
-| Container | CPU (`docker stats`) | Memory (RSS) |
-|---|---|---|
-| openHAB | 0.07 to 0.15 % | 635 MiB |
-| Home Assistant | 0.02 to 0.21 % | 418 MiB |
-| Node-RED | 0.00 to 0.01 % | 122 MiB |
-| Gateway (approach C) | 0.02 to 0.04 % | 25 MiB |
-| Mosquitto | 0.02 to 0.07 % | 6 MiB |
-| Sum | | 1206 MiB |
+- Run 1, 2026-11-29, 19:15 to 19:19: no Zigbee2MQTT, and the CC2531 was not connected.
+- Run 2, 2026-11-30, 13:09 to 13:13: the CC2531 on USB and Zigbee2MQTT 2.14.2, started about 6 minutes before the first sample. Zigbee2MQTT kept its network from the Zigbee evening, with both Zigbee devices paired.
 
-The Pi has 3789 MB of RAM. `free -m` gave 1411 MB used and 2378 MB available, with no swap in use. The memory of each container did not change between the samples.
+| Container | CPU, run 1 | Memory (RSS), run 1 | CPU, run 2 | Memory (RSS), run 2 |
+|---|---|---|---|---|
+| openHAB | 0.07 to 0.15 % | 635 MiB | 0.07 to 0.30 % | 635 MiB |
+| Home Assistant | 0.02 to 0.21 % | 418 MiB | 0.02 to 0.29 % | 417 MiB |
+| Zigbee2MQTT (approach Z) | | | 0.00 to 0.02 % | 127 to 128 MiB |
+| Node-RED | 0.00 to 0.01 % | 122 MiB | 0.00 to 0.01 % | 123 MiB |
+| Gateway (approach C) | 0.02 to 0.04 % | 25 MiB | 0.02 to 0.03 % | 25 MiB |
+| Mosquitto | 0.02 to 0.07 % | 6 MiB | 0.02 % | 6 MiB |
+| Sum | | 1206 MiB | | 1333 MiB |
+
+The Pi has 3789 MB of RAM. At the end of run 1, `free -m` gave 1411 MB used and 2378 MB available. At the end of run 2, it gave 1500 MB used and 2289 MB available. No swap was in use.
 
 The memory cgroup of the Pi kernel is off, so `docker stats` shows 0 B for memory. The memory column is the sum of the RSS of the processes in the container (`docker top <container> -o pid,rss`). RSS counts shared pages in each process, so the values are upper limits.
 
-The gateway, which only approach C needs, uses 25 MiB, 2 % of the sum. A run with Zigbee2MQTT and the CC2531 is still to do.
+Each approach needs software on the Pi in addition to the platform and the broker. Z needs Zigbee2MQTT, 127 to 128 MiB. C needs the gateway, 25 MiB. A and B need nothing more. In both runs, the CPU of each container stayed at 0.30 % or less.
 
 ## Sources
 

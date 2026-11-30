@@ -59,5 +59,5 @@ Changed layers ([3], plan section 3.3): to add a platform, each approach changes
 | Criterion | Status |
 |---|---|
 | Link properties (range, energy, hub) | From datasheets and documentation, not measured: `results/context.md`. |
-| Resources on the Pi (RAM, CPU) | Idle, with the gateway, no Zigbee2MQTT: CPU below 0.3 % for each container, RSS 1206 MiB in total, gateway 25 MiB: `results/context.md`. |
+| Resources on the Pi (RAM, CPU) | Idle: CPU 0.30 % or less for each container. RSS in addition to the platforms and the broker: Z (Zigbee2MQTT) 127 to 128 MiB, C (gateway) 25 MiB, A and B 0. All containers: 1333 MiB. `results/context.md`. |
 

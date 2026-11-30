@@ -79,7 +79,7 @@ def main():
     out += ["## Developer cost (RQ4)", "", "`results/cost.md`: lines for each layer, gateway 449 lines and 5.75 to 6 hours (estimated), break-even N\\*.", ""]
     out += ["## Context", "", "| Criterion | Status |", "|---|---|",
             "| Link properties (range, energy, hub) | From datasheets and documentation, not measured: `results/context.md`. |",
-            "| Resources on the Pi (RAM, CPU) | Idle, with the gateway, no Zigbee2MQTT: CPU below 0.3 % for each container, RSS 1206 MiB in total, gateway 25 MiB: `results/context.md`. |", ""]
+            "| Resources on the Pi (RAM, CPU) | Idle: CPU 0.30 % or less for each container. RSS in addition to the platforms and the broker: Z (Zigbee2MQTT) 127 to 128 MiB, C (gateway) 25 MiB, A and B 0. All containers: 1333 MiB. `results/context.md`. |", ""]
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "criteria.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
