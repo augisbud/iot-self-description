@@ -1,6 +1,6 @@
 # Context criteria
 
-Link properties of the devices on the stand (`kursinis-planas.md`, section 4, context row). The values come from the datasheets and the documentation below, read on 2026-11-29. We did not measure them. Currents are typical values at 3.3 V and 25 °C for the radio chip, not for the board, unless the row says other.
+Link properties of the devices on the stand (context row of the criteria table). The values come from the datasheets and the documentation below, read on 2026-11-29. We did not measure them. Currents are typical values at 3.3 V and 25 °C for the radio chip, not for the board, unless the row says other.
 
 ## Link properties
 
